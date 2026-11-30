@@ -62,7 +62,7 @@ export function SchemaList() {
             <Boxes className="size-6" />
           </div>
           <p className="font-semibold text-sm text-foreground mb-1">
-            No content types found. Create your first content type to get
+            No content types defined. Create your first content type to get
             started.
           </p>
           <p className="text-xs text-muted-foreground max-w-sm mb-4">
@@ -73,7 +73,7 @@ export function SchemaList() {
             <Button asChild size="sm">
               <Link href="/content-types/new">
                 <PlusIcon className="size-4 mr-1.5" />
-                Create Content Type
+                New Content Type
               </Link>
             </Button>
           ) : (

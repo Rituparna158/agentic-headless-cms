@@ -335,7 +335,9 @@ export function SidebarNav({
               <ul className="max-h-60 overflow-y-auto overflow-x-hidden space-y-1 py-0.5">
                 {schemas.length === 0 ? (
                   <li className="py-2 text-center text-xs text-zinc-500">
-                    No types found
+                    {schemaSearch
+                      ? 'No content types found'
+                      : 'No content types defined'}
                   </li>
                 ) : (
                   schemas.map((schema) => {
@@ -586,7 +588,7 @@ export function SidebarNav({
             className="text-xs py-2 px-2.5 gap-2.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50 focus:bg-zinc-800/50 focus:text-zinc-100 data-[highlighted]:bg-zinc-800/50 data-[highlighted]:text-zinc-100 rounded-md transition-colors cursor-pointer select-none outline-none overflow-hidden"
           >
             <Settings className="size-3.5 text-zinc-400 shrink-0" />
-            <span className="truncate">Workspace Settings</span>
+            <span className="truncate">Settings</span>
           </DropdownItem>
 
           {isAdmin && (
@@ -610,7 +612,7 @@ export function SidebarNav({
             className="text-xs py-2 px-2.5 gap-2.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50 focus:bg-zinc-800/50 focus:text-zinc-100 data-[highlighted]:bg-zinc-800/50 data-[highlighted]:text-zinc-100 rounded-md transition-colors cursor-pointer select-none outline-none overflow-hidden"
           >
             <ScrollText className="size-3.5 text-zinc-400 shrink-0" />
-            <span className="truncate">Audit Trail</span>
+            <span className="truncate">Audit Log</span>
           </DropdownItem>
 
           <DropdownSeparator className="mx-0 my-1 h-px bg-zinc-800 border-0" />

@@ -132,7 +132,7 @@ describe('ContentEntriesView', () => {
       expect(screen.getByText('No content types defined')).toBeInTheDocument();
     });
     expect(
-      screen.getByRole('link', { name: /create type/i }),
+      screen.getByRole('link', { name: /new content type/i }),
     ).toBeInTheDocument();
   });
 
@@ -155,7 +155,7 @@ describe('ContentEntriesView', () => {
       expect(screen.getByText('No content types defined')).toBeInTheDocument();
     });
     expect(
-      screen.queryByRole('link', { name: /create type/i }),
+      screen.queryByRole('link', { name: /new content type/i }),
     ).not.toBeInTheDocument();
     expect(
       screen.getByText(

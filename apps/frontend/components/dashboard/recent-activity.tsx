@@ -95,7 +95,7 @@ export function RecentActivity() {
                                 : 'warning'
                             }
                             size="sm"
-                            className="text-[10px] uppercase font-semibold tracking-wider py-0 px-1.5 shrink-0"
+                            className="text-[10px] capitalize font-semibold tracking-wider py-0 px-1.5 shrink-0"
                           >
                             {item.status}
                           </Badge>

@@ -95,7 +95,7 @@ export function WorkflowsList() {
   const workflowKpis = useMemo(
     () => [
       {
-        label: 'Configured Pipelines',
+        label: 'Configured Workflows',
         value: stats.total,
         icon: Workflow,
         iconStyle:
@@ -196,7 +196,7 @@ export function WorkflowsList() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold text-foreground">
-            Editorial Pipelines
+            Editorial Workflows
           </h2>
           <p className="text-xs text-muted-foreground">
             Manage stage progressions, role approval authority, and governed
@@ -243,7 +243,7 @@ export function WorkflowsList() {
           <DataTable
             columns={[
               { label: 'Workflow', key: 'name', sortable: true },
-              { label: 'Pipeline Stages', key: 'stages', sortable: false },
+              { label: 'Workflow Stages', key: 'stages', sortable: false },
               {
                 label: 'Governed Content Types',
                 key: 'schemas',
