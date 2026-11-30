@@ -363,7 +363,7 @@ const StepIndicator: React.FC<{
       </motion.div>
 
       <motion.span
-        title={step.label}
+        title={step}
         className={cn(
           'font-medium transition-colors duration-300 whitespace-nowrap shrink-0',
           sizeClasses[size].text,

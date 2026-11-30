@@ -290,10 +290,6 @@ interface TableHeaderCellProps {
    * Click handler for sorting.
    */
   onHeaderClick: (key: AdvancedTableColumnKey) => void;
-  /**
-   * Whether this is the first column (pinned on mobile horizontal scroll).
-   */
-  isFirstColumn?: boolean;
 }
 
 /**
@@ -303,14 +299,7 @@ interface TableHeaderCellProps {
  * @internal
  */
 const TableHeaderCell: React.FC<TableHeaderCellProps> = memo(
-  ({
-    column,
-    isActive,
-    direction,
-    isSortableColumn,
-    onHeaderClick,
-    isFirstColumn,
-  }) => {
+  ({ column, isActive, direction, isSortableColumn, onHeaderClick }) => {
     const isRightAligned = column.align === 'right';
     const isCenterAligned = column.align === 'center';
 
@@ -1023,7 +1012,7 @@ export const AdvancedTable: React.FC<AdvancedTableProps> = ({
             >
               <thead className="bg-muted">
                 <tr>
-                  {effectiveColumns.map((column, colIndex) => {
+                  {effectiveColumns.map((column) => {
                     const isActive = column.key === sortKey;
                     const isSortableColumn =
                       enableSorting && column.sortable !== false;
@@ -1036,7 +1025,6 @@ export const AdvancedTable: React.FC<AdvancedTableProps> = ({
                         direction={direction}
                         isSortableColumn={isSortableColumn}
                         onHeaderClick={handleHeaderClick}
-                        isFirstColumn={colIndex === 0}
                       />
                     );
                   })}
