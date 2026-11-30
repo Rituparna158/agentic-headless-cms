@@ -14,6 +14,10 @@ export function Sidebar() {
 
   useEffect(() => {
     setMounted(true);
+    // On tablet screens (768px - 1024px), default to collapsed rail to leave 2/3+ screen for content
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setIsCollapsed(true);
+    }
   }, []);
 
   if (!mounted) {

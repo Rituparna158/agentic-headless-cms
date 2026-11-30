@@ -362,7 +362,7 @@ export function SchemaBuilderForm({ schema }: SchemaBuilderFormProps = {}) {
               General Configuration
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-3 min-w-0">
+          <CardContent className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 min-w-0">
             {/* Name */}
             <Controller
               control={form.control}
@@ -423,7 +423,7 @@ export function SchemaBuilderForm({ schema }: SchemaBuilderFormProps = {}) {
               control={form.control}
               name="type"
               render={({ field, fieldState }) => (
-                <div className="grid gap-2">
+                <div className="grid gap-2 sm:col-span-2 lg:col-span-1">
                   <Typography as="span" variant="label">
                     Type
                   </Typography>
