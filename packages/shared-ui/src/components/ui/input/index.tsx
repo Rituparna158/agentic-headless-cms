@@ -388,7 +388,7 @@ export const AnimatedInput: React.FC<AnimatedInputProps> = ({
             <motion.button
               type="button"
               onClick={togglePasswordVisibility}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-label={showPassword ? 'Hide text' : 'Show text'}
               className="text-muted-foreground hover:text-foreground transition-colors duration-200"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
