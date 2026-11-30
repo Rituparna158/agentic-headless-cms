@@ -402,8 +402,8 @@ function RoleDetails({
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto p-5 sm:p-6 space-y-6">
-      <div className="flex items-center justify-between pb-3 border-b border-border/70">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/70">
+        <div className="min-w-0 flex-1">
           <h2 className="text-xl font-semibold text-foreground">
             {selectedRoleId === 'new' ? 'New Role' : `Role: ${activeRole.name}`}
           </h2>
@@ -413,13 +413,16 @@ function RoleDetails({
               : 'Modify authorization scope and content permissions for this role.'}
           </p>
         </div>
-        <Button
-          onClick={onSave}
-          disabled={isSaving || !activeRole.name || Boolean(jsonError)}
-          size="sm"
-        >
-          {isSaving ? 'Saving...' : 'Save'}
-        </Button>
+        <div className="flex sm:self-center shrink-0">
+          <Button
+            onClick={onSave}
+            disabled={isSaving || !activeRole.name || Boolean(jsonError)}
+            size="sm"
+            className="w-full sm:w-auto"
+          >
+            {isSaving ? 'Saving...' : 'Save'}
+          </Button>
+        </div>
       </div>
 
       <div className="space-y-4 max-w-lg bg-card/50 p-4 rounded-xl border border-border/70">
