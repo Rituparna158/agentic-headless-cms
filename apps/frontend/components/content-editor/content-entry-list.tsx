@@ -19,6 +19,20 @@ import { pickTitleField } from '@/utils/schema';
 import { ContentEntryRowActions } from './content-entry-row-actions';
 import { MediaThumbnailCell } from './media-thumbnail-cell';
 
+function formatDateTime(dateStr?: string | null): string {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return '—';
+  const pad = (n: number) => n.toString().padStart(2, '0');
+  const day = pad(d.getDate());
+  const month = pad(d.getMonth() + 1);
+  const year = d.getFullYear();
+  const hours = pad(d.getHours());
+  const minutes = pad(d.getMinutes());
+  const seconds = pad(d.getSeconds());
+  return `${day}/${month}/${year}, ${hours}:${minutes}:${seconds}`;
+}
+
 function getWorkflowStageBadge(stage?: string | null) {
   const normalized = (stage || 'draft').toLowerCase().replace(/[\s-]+/g, '_');
   if (normalized === 'draft') {
@@ -223,8 +237,16 @@ export function ContentEntryList({ schema }: ContentEntryListProps) {
             sortable: true,
           },
           { label: 'Author', key: 'createdBy', sortable: false },
-          { label: 'Workflow Stage', key: 'workflowStage', sortable: true },
-          { label: 'Publication Status', key: 'status', sortable: true },
+          ...(workflow?.stages && workflow.stages.length > 0
+            ? [
+                {
+                  label: 'Workflow Stage',
+                  key: 'workflowStage',
+                  sortable: true,
+                },
+              ]
+            : []),
+          { label: 'Status', key: 'status', sortable: true },
           { label: 'Last Updated', key: 'updatedAt', sortable: true },
           {
             label: 'Actions',
@@ -280,12 +302,10 @@ export function ContentEntryList({ schema }: ContentEntryListProps) {
                 size="sm"
                 className="font-medium"
               >
-                {entry.status === 'published' ? 'Published' : 'Unpublished'}
+                {entry.status === 'published' ? 'Published' : 'Draft'}
               </Badge>
             ),
-            updatedAt: entry.updatedAt
-              ? new Date(entry.updatedAt).toLocaleString()
-              : '—',
+            updatedAt: formatDateTime(entry.updatedAt),
             actions: (
               <div className="flex items-center justify-end">
                 <ContentEntryRowActions
