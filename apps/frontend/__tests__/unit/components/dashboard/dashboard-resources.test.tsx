@@ -19,17 +19,17 @@ describe('DashboardResources', () => {
     });
   });
 
-  it('renders all platform modules including Webhooks and Roles & Permissions for admin users', () => {
+  it('renders all platform modules including Webhooks and Roles & Access for admin users', () => {
     render(<DashboardResources />);
 
     expect(screen.getByText('Content Manager')).toBeInTheDocument();
     expect(screen.getByText('Content Type Builder')).toBeInTheDocument();
     expect(screen.getByText('Media Library')).toBeInTheDocument();
-    expect(screen.getByText('Webhooks & Events')).toBeInTheDocument();
-    expect(screen.getByText('Roles & Permissions')).toBeInTheDocument();
+    expect(screen.getByText('Webhooks')).toBeInTheDocument();
+    expect(screen.getByText('Roles & Access')).toBeInTheDocument();
   });
 
-  it('hides Webhooks & Events and Roles & Permissions for viewer role', () => {
+  it('hides Webhooks and Roles & Access for viewer role', () => {
     useAuthStore.setState({
       user: {
         id: 'viewer-1',
@@ -48,7 +48,7 @@ describe('DashboardResources', () => {
     expect(screen.getByText('Content Manager')).toBeInTheDocument();
     expect(screen.getByText('Content Type Builder')).toBeInTheDocument();
     expect(screen.getByText('Media Library')).toBeInTheDocument();
-    expect(screen.queryByText('Webhooks & Events')).not.toBeInTheDocument();
-    expect(screen.queryByText('Roles & Permissions')).not.toBeInTheDocument();
+    expect(screen.queryByText('Webhooks')).not.toBeInTheDocument();
+    expect(screen.queryByText('Roles & Access')).not.toBeInTheDocument();
   });
 });

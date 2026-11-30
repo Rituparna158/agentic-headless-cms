@@ -9,7 +9,7 @@ import {
   Image as ImageIcon,
   Webhook,
   Shield,
-  ExternalLink,
+  ArrowRight,
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth-store';
 
@@ -45,13 +45,13 @@ export function DashboardResources() {
     if (isAdmin) {
       list.push(
         {
-          title: 'Webhooks & Events',
+          title: 'Webhooks',
           description: 'Configure real-time event triggers',
           href: '/webhooks',
           icon: Webhook,
         },
         {
-          title: 'Roles & Permissions',
+          title: 'Roles & Access',
           description: 'Control access policies and tokens',
           href: '/roles-access',
           icon: Shield,
@@ -97,7 +97,7 @@ export function DashboardResources() {
                       </div>
                     </div>
                   </div>
-                  <ExternalLink className="size-3 text-muted-foreground/40 group-hover:text-primary transition-colors shrink-0" />
+                  <ArrowRight className="size-3 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
                 </Link>
               );
             })}
