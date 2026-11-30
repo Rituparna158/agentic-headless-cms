@@ -74,7 +74,7 @@ describe('SchemaList', () => {
 
     expect(
       await screen.findByText(
-        'No content types found. Create your first content type to get started.',
+        'No content types defined. Create your first content type to get started.',
       ),
     ).toBeInTheDocument();
   });

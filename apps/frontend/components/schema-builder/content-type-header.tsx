@@ -33,7 +33,7 @@ export function ContentTypeHeader() {
         <Button asChild size="sm" className="h-9 px-3.5 shadow-xs shrink-0">
           <Link href="/content-types/new">
             <PlusIcon className="size-4 mr-1.5" />
-            New Type
+            New Content Type
           </Link>
         </Button>
       ) : (
