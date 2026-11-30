@@ -924,7 +924,7 @@ describe('ContentEntryForm', () => {
     // Click to open dropdown and select Direct Publish
     await user.click(modeBtn);
     const directPublishOption = await screen.findByText(
-      'Bypasses review pipeline. Authorized publishers can publish directly.',
+      'Bypasses review workflow. Authorized publishers can publish directly.',
     );
     await user.click(directPublishOption);
 

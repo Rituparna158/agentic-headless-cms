@@ -546,7 +546,7 @@ export function WorkflowBuilderDrawer({
                   Workflow Name <span className="text-destructive">*</span>
                 </label>
                 <Input
-                  placeholder="e.g. Editorial Review Pipeline"
+                  placeholder="e.g. Editorial Review Workflow"
                   value={name}
                   onChange={(e: unknown) => {
                     const val =
@@ -561,7 +561,7 @@ export function WorkflowBuilderDrawer({
 
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-foreground">
-                  Default Pipeline
+                  Default Workflow
                 </label>
                 <div className="flex items-center gap-3 pt-2">
                   <Switch
@@ -1069,7 +1069,7 @@ export function WorkflowBuilderDrawer({
                   </h4>
                   <p className="text-xs text-muted-foreground">
                     Content types assigned here will strictly adhere to this
-                    editorial pipeline.
+                    editorial workflow.
                   </p>
                 </div>
                 <div className="text-xs text-muted-foreground font-medium shrink-0">
@@ -1198,8 +1198,8 @@ export function WorkflowBuilderDrawer({
       <ConfirmDialog
         open={isDefaultConfirmOpen}
         onOpenChange={setIsDefaultConfirmOpen}
-        title="Replace Default Pipeline?"
-        description={`"${existingDefaultWorkflow?.name}" is currently the default pipeline. Making this workflow default will replace it as the fallback for all unassigned content types.`}
+        title="Replace Default Workflow?"
+        description={`"${existingDefaultWorkflow?.name}" is currently the default workflow. Making this workflow default will replace it as the fallback for all unassigned content types.`}
         confirmLabel="Replace Default"
         cancelLabel="Keep Current"
         overlayClassName="z-[1100]"

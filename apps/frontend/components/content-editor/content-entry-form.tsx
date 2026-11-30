@@ -657,7 +657,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
       toast.success(
         updatedState.requiresReview === false
           ? 'Direct publish enabled.'
-          : 'Review pipeline enabled.',
+          : 'Review workflow enabled.',
         { duration: 2000 },
       );
       refetchWorkflowState();
@@ -1084,7 +1084,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                       </div>
                       <span className="text-[11px] text-muted-foreground pl-5.5">
                         {canPublish
-                          ? 'Bypasses review pipeline. Authorized publishers can publish directly.'
+                          ? 'Bypasses review workflow. Authorized publishers can publish directly.'
                           : 'Requires publish permission. Direct publish is restricted to authorized publishers.'}
                       </span>
                     </DropdownItem>
