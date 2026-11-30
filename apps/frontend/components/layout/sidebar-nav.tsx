@@ -187,7 +187,7 @@ export function SidebarNav({
         <div
           key={item.href}
           className={cn(
-            'flex items-center rounded-md text-sm font-medium text-zinc-500 opacity-60 cursor-not-allowed select-none transition-colors',
+            'flex items-center rounded-md text-sm font-medium text-zinc-300 cursor-not-allowed select-none transition-colors hover:bg-zinc-900/40',
             isCollapsed
               ? 'justify-center p-2 w-10 mx-auto'
               : 'justify-between px-3 py-2',
@@ -200,7 +200,7 @@ export function SidebarNav({
               isCollapsed && 'gap-0 justify-center',
             )}
           >
-            <Icon className="size-5 shrink-0 text-zinc-600" />
+            <Icon className="size-5 shrink-0 text-zinc-400" />
             <span
               className={cn(
                 'truncate transition-all duration-300 ease-in-out',
@@ -216,7 +216,7 @@ export function SidebarNav({
             <Badge
               variant="outline"
               size="sm"
-              className="text-[10px] uppercase font-semibold tracking-wider border-zinc-800 bg-zinc-900/60 text-zinc-500 shrink-0"
+              className="text-[10px] uppercase font-semibold tracking-wider border-zinc-700 bg-zinc-800 text-zinc-200 shrink-0"
             >
               {item.disabledBadge}
             </Badge>
@@ -256,7 +256,7 @@ export function SidebarNav({
               }}
               className={cn(
                 'flex flex-1 min-w-0 items-center overflow-hidden text-left cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-600',
-                isCollapsed ? 'justify-center p-2' : 'gap-3 pl-3 pr-2 py-2',
+                isCollapsed ? 'justify-center p-2' : 'gap-2.5 pl-2.5 pr-1 py-2',
               )}
             >
               <Icon
@@ -269,22 +269,24 @@ export function SidebarNav({
               />
               <span
                 className={cn(
-                  'truncate transition-all duration-300 ease-in-out',
+                  'whitespace-nowrap transition-all duration-300 ease-in-out',
                   isCollapsed
                     ? 'max-w-0 opacity-0 pointer-events-none hidden'
-                    : 'max-w-xs opacity-100',
+                    : 'opacity-100',
                 )}
               >
                 {item.label}
               </span>
             </button>
             {!isCollapsed && (
-              <div className="flex items-center gap-1.5 pl-1 pr-2 shrink-0">
+              <div className="flex items-center gap-1 pl-0.5 pr-2 shrink-0">
                 {schemas.length > 0 && (
                   <Badge
                     variant="outline"
                     size="sm"
-                    className="font-medium border-zinc-700 bg-zinc-800 text-zinc-300 text-[11px] min-w-[26px] px-2.5 py-0.5 rounded-full tabular-nums"
+                    title={`${schemas.length} content type${schemas.length === 1 ? '' : 's'} defined`}
+                    aria-label={`${schemas.length} content types defined`}
+                    className="font-medium border-zinc-700 bg-zinc-800 text-zinc-300 text-[11px] min-w-[20px] px-1.5 py-0.5 rounded-full tabular-nums cursor-default"
                   >
                     {schemas.length}
                   </Badge>

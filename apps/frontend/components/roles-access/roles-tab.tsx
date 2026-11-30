@@ -3,7 +3,7 @@
 import type { PermissionRecord, RoleRecord, SchemaRecord } from '@repo/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, Shield, Sparkles } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   Badge,
@@ -42,7 +42,7 @@ function isConditionalWildcardPlaceholder(
 
 export function RolesTab() {
   const queryClient = useQueryClient();
-  const [selectedRoleId, setSelectedRoleId] = useState<string | null>('new');
+  const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
   const [editingRole, setEditingRole] = useState<Partial<RoleRecord> | null>(
     null,
   );
@@ -57,8 +57,27 @@ export function RolesTab() {
     queryFn: () => listSchemas({ page: 1, pageSize: 100 }),
   });
 
-  const roles = rolesData?.data || [];
-  const schemas = schemasData?.data || [];
+  const roles = useMemo(() => rolesData?.data || [], [rolesData?.data]);
+  const schemas = useMemo(() => schemasData?.data || [], [schemasData?.data]);
+
+  // Default to first existing role (or admin) on initial load instead of empty creation form
+  useEffect(() => {
+    if (selectedRoleId === null && roles.length > 0) {
+      const defaultRole =
+        roles.find((r) =>
+          ['admin', 'super_admin'].includes(r.name.toLowerCase()),
+        ) || roles[0];
+      if (defaultRole) {
+        setSelectedRoleId(defaultRole.id);
+      }
+    } else if (
+      selectedRoleId === null &&
+      !isLoadingRoles &&
+      roles.length === 0
+    ) {
+      setSelectedRoleId('new');
+    }
+  }, [roles, selectedRoleId, isLoadingRoles]);
 
   const saveMutation = useMutation({
     mutationFn: async (role: Partial<RoleRecord>) => {
