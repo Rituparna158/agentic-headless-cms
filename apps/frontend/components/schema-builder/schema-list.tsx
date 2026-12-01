@@ -67,7 +67,7 @@ export function SchemaList() {
           </p>
           <p className="text-xs text-muted-foreground max-w-sm mb-4">
             Content types define the fields, validation rules, and schema for
-            your published entries.
+            published entries.
           </p>
           {isAdmin ? (
             <Button asChild size="sm">
@@ -196,8 +196,9 @@ export function SchemaList() {
           setPageSize(newSize);
           setPage(1);
         }}
+        totalCount={schemasData?.meta?.pagination?.total ?? data.length}
         onPageChange={(newPage: number) => setPage(newPage)}
-        emptyMessage="No content types match your search query."
+        emptyMessage="No content types match the search query."
       />
     </div>
   );

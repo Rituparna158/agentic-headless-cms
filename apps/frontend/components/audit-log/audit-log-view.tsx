@@ -42,8 +42,8 @@ export function AuditLogView() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Your current role does not have permission to view governance
-              audit trails.
+              This role does not have permission to view governance audit
+              trails.
             </p>
           </CardContent>
         </Card>

@@ -16,7 +16,7 @@ export default function ResetPasswordPage() {
             Set New Password
           </h1>
           <p className="text-xs text-muted-foreground">
-            Secure your account with a new password
+            Set a new password to access the account
           </p>
         </div>
         <Suspense

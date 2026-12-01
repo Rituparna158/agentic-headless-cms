@@ -508,7 +508,7 @@ export function SchemaBuilderForm({ schema }: SchemaBuilderFormProps = {}) {
                   No fields added yet
                 </p>
                 <p className="text-xs text-muted-foreground mt-1 mb-4 max-w-xs">
-                  Define the data structure of your content type by adding your
+                  Define the data structure of this content type by adding the
                   first field.
                 </p>
                 <Button

@@ -68,7 +68,7 @@ export function LoginForm() {
             Two-Factor Authentication
           </Typography>
           <p className="text-xs text-muted-foreground">
-            Enter the 6-digit code from your authenticator app.
+            Enter the 6-digit code from the authenticator app.
           </p>
         </div>
 
@@ -156,7 +156,7 @@ export function LoginForm() {
 
           <div className="flex flex-col items-center gap-1.5 pt-3 border-t border-border/60">
             <p className="text-xs text-muted-foreground text-center">
-              Lost access to your authenticator?
+              Lost access to authenticator device?
             </p>
             {resetRequested ? (
               <div className="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-medium py-0.5">
@@ -228,7 +228,7 @@ export function LoginForm() {
           Sign in
         </Typography>
         <p className="text-xs text-muted-foreground">
-          Enter your email and password to access your account.
+          Sign in with email and password.
         </p>
       </div>
 
@@ -304,7 +304,7 @@ export function LoginForm() {
                 onChange={(val: string) => field.onChange(val)}
                 error={fieldState.error?.message}
                 variant="default"
-                placeholder="Enter your password"
+                placeholder="Enter password"
                 showPasswordToggle={true}
                 autoComplete="current-password"
               />
@@ -371,7 +371,7 @@ export function LoginForm() {
           className="w-full h-9 gap-2 text-xs font-medium"
         >
           <KeyRound className="size-3.5 text-muted-foreground" />
-          <span>Sign in with SSO / OIDC</span>
+          <span>Sign in with Single Sign-On (SSO)</span>
         </Button>
       </form>
     </Form>

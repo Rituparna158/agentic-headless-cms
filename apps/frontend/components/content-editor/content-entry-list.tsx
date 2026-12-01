@@ -348,7 +348,11 @@ export function ContentEntryList({ schema }: ContentEntryListProps) {
         pageCount={data?.meta?.pagination?.pageCount ?? 1}
         totalCount={data?.meta?.pagination?.total ?? 0}
         onPageChange={(newPage: number) => setPage(newPage)}
-        emptyMessage="No content entries found. Create your first entry to get started."
+        emptyMessage={
+          search || stageFilter !== 'all'
+            ? 'No content entries match the active search or filter criteria.'
+            : 'No content entries found. Create an entry to get started.'
+        }
       />
     </div>
   );

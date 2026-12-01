@@ -42,7 +42,7 @@ export function WorkflowsView() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Your role does not have permission to configure editorial
+              This role does not have permission to configure editorial
               workflows or stage transition rules.
             </p>
           </CardContent>
@@ -64,7 +64,7 @@ export function WorkflowsView() {
         </div>
         <p className="text-sm text-muted-foreground mt-1">
           Configure stage workflows, transition permissions, and editorial
-          publishing rules for your content.
+          publishing rules for content.
         </p>
       </div>
 

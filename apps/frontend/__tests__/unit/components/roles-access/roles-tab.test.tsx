@@ -256,7 +256,9 @@ describe('RolesTab', () => {
     renderTab();
 
     await user.click(await screen.findByRole('button', { name: /admin/i }));
-    expect(screen.getByText(/Full Wildcard Access \(\*\)/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Full access to all content types/),
+    ).toBeInTheDocument();
 
     const row = screen.getByRole('row', { name: /Blog Post/ });
     const checkboxes = within(row).getAllByRole('checkbox');

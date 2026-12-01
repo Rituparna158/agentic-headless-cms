@@ -413,7 +413,7 @@ export function WorkflowsList() {
               workflowsData?.meta?.pagination?.total ?? workflows.length
             }
             onPageChange={(newPage: number) => setPage(newPage)}
-            emptyMessage="No workflows match your search criteria."
+            emptyMessage="No workflows match the search filter."
           />
         </div>
       )}

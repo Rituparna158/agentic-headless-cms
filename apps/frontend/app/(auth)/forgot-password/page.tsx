@@ -15,7 +15,7 @@ export default function ForgotPasswordPage() {
             Reset Password
           </h1>
           <p className="text-xs text-muted-foreground">
-            Get back access to your account
+            Request a password reset link
           </p>
         </div>
         <ForgotPasswordForm />

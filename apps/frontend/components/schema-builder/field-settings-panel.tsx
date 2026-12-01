@@ -580,25 +580,39 @@ export function FieldSettingsPanel({
             ) : null}
 
             {showRegex ? (
-              <Controller
-                control={control}
-                name={`fields.${index}.validation.regex`}
-                render={({ field }) => (
-                  <div className="grid gap-2 flex-1">
-                    <Typography variant="label" className="text-xs font-normal">
-                      Regular Expression Pattern
-                    </Typography>
-                    <Input
-                      placeholder="e.g. ^[a-z0-9-]+$"
-                      variant="default"
-                      value={(field.value as string | undefined) ?? ''}
-                      onChange={(val: string) =>
-                        field.onChange(val === '' ? undefined : val)
-                      }
-                    />
-                  </div>
-                )}
-              />
+              <details className="w-full mt-2 group rounded-md border border-border/60 bg-muted/20 p-3 text-xs">
+                <summary className="font-medium cursor-pointer text-muted-foreground hover:text-foreground list-none flex items-center justify-between select-none">
+                  <span>Advanced pattern validation (Regex)</span>
+                  <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="pt-3">
+                  <p className="text-[11px] text-muted-foreground mb-2">
+                    Validate field input against a custom format pattern.
+                  </p>
+                  <Controller
+                    control={control}
+                    name={`fields.${index}.validation.regex`}
+                    render={({ field }) => (
+                      <div className="grid gap-1.5">
+                        <Typography
+                          variant="label"
+                          className="text-xs font-normal"
+                        >
+                          Format pattern
+                        </Typography>
+                        <Input
+                          placeholder="e.g. ^[a-z0-9-]+$"
+                          variant="default"
+                          value={(field.value as string | undefined) ?? ''}
+                          onChange={(val: string) =>
+                            field.onChange(val === '' ? undefined : val)
+                          }
+                        />
+                      </div>
+                    )}
+                  />
+                </div>
+              </details>
             ) : null}
           </div>
         </div>

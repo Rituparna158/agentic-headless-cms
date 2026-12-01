@@ -1171,7 +1171,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                 const buttonTooltip = isBlockedByRequestedChanges
                   ? 'Changes were requested. Please edit and save the draft before re-submitting for review.'
                   : isBlockedByDirtyForm
-                    ? 'Please save your draft changes before submitting for review.'
+                    ? 'Please save draft changes before submitting for review.'
                     : undefined;
 
                 return (

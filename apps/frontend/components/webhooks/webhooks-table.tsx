@@ -214,8 +214,8 @@ export function WebhooksTable() {
               No webhooks registered yet.
             </h3>
             <p className="text-sm text-muted-foreground max-w-sm">
-              Register your first webhook endpoint to start receiving real-time
-              event notifications.
+              Register a webhook endpoint to start receiving real-time event
+              notifications.
             </p>
           </div>
         ) : (
@@ -332,6 +332,9 @@ export function WebhooksTable() {
             manualPagination={true}
             page={page}
             pageCount={webhooksData?.meta?.pagination?.pageCount ?? 1}
+            totalCount={
+              webhooksData?.meta?.pagination?.total ?? webhooks.length
+            }
             pageSize={pageSize}
             rowsPerPageOptions={[5, 10, 20, 25, 50]}
             onPageSizeChange={(newSize: number) => {
@@ -339,7 +342,7 @@ export function WebhooksTable() {
               setPage(1);
             }}
             onPageChange={(newPage: number) => setPage(newPage)}
-            emptyMessage="No webhooks match your search criteria."
+            emptyMessage="No webhooks match the search filter."
           />
         )}
       </div>
