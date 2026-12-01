@@ -60,6 +60,41 @@ describe('SchemaBuilderForm', () => {
     expect(screen.getByLabelText('Remove field 1')).toBeInTheDocument();
   });
 
+  it('removes untouched unnamed field row when drawer is dismissed', async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.type(screen.getByLabelText(/^name$/i), 'Blog Post');
+    await user.type(screen.getByLabelText(/^slug$/i), 'blog-post');
+
+    await user.click(screen.getByRole('button', { name: /^add field$/i }));
+    expect(screen.getByLabelText('Remove field 1')).toBeInTheDocument();
+
+    // Dismiss via the header Close drawer (×) button without typing anything in the drawer
+    await user.click(screen.getByRole('button', { name: /close drawer/i }));
+
+    await waitFor(() => {
+      expect(screen.queryByLabelText('Remove field 1')).not.toBeInTheDocument();
+      expect(screen.getByText(/no fields added yet/i)).toBeInTheDocument();
+    });
+    expect(mockCreateSchema).not.toHaveBeenCalled();
+  });
+
+  it('removes untouched unnamed field row when Escape is pressed in the drawer', async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.click(screen.getByRole('button', { name: /^add field$/i }));
+    expect(screen.getByLabelText('Remove field 1')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+
+    await waitFor(() => {
+      expect(screen.queryByLabelText('Remove field 1')).not.toBeInTheDocument();
+      expect(screen.getByText(/no fields added yet/i)).toBeInTheDocument();
+    });
+  });
+
   it('does not add a new field and displays validation errors when current field is incomplete', async () => {
     const user = userEvent.setup();
     renderForm();
