@@ -82,22 +82,22 @@ export function DashboardResources() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center justify-between p-3 hover:bg-muted/40 transition-colors group w-full min-w-0 max-w-full gap-2.5"
+                  className="flex items-center justify-between p-3 min-h-[44px] hover:bg-muted/40 transition-colors group w-full min-w-0 max-w-full gap-2.5"
                 >
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
                     <div className="size-7 rounded-md bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors flex items-center justify-center shrink-0">
                       <Icon className="size-3.5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-medium text-foreground group-hover:text-primary transition-colors truncate">
+                      <div className="text-sm font-medium text-foreground group-hover:text-primary transition-colors truncate">
                         {item.title}
                       </div>
-                      <div className="text-[11px] text-muted-foreground truncate">
+                      <div className="text-xs text-muted-foreground truncate">
                         {item.description}
                       </div>
                     </div>
                   </div>
-                  <ArrowRight className="size-3 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="size-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
                 </Link>
               );
             })}

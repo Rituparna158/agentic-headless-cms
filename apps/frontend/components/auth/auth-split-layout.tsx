@@ -34,7 +34,7 @@ export function AuthSplitLayout({ children }: { children: ReactNode }) {
                 <div className="text-xs font-medium text-zinc-200">
                   Multilingual Auto-Translation
                 </div>
-                <div className="text-[11px] text-zinc-400">
+                <div className="text-xs text-zinc-400">
                   AST-aware translation for rich text and localized fields.
                 </div>
               </div>
@@ -48,7 +48,7 @@ export function AuthSplitLayout({ children }: { children: ReactNode }) {
                 <div className="text-xs font-medium text-zinc-200">
                   Role-Based Governance & Security
                 </div>
-                <div className="text-[11px] text-zinc-400">
+                <div className="text-xs text-zinc-400">
                   Granular permissions, comprehensive audit logs, and MFA.
                 </div>
               </div>
@@ -62,7 +62,7 @@ export function AuthSplitLayout({ children }: { children: ReactNode }) {
                 <div className="text-xs font-medium text-zinc-200">
                   Real-time Delivery & Webhooks
                 </div>
-                <div className="text-[11px] text-zinc-400">
+                <div className="text-xs text-zinc-400">
                   Fast REST and GraphQL APIs with instant webhook events.
                 </div>
               </div>

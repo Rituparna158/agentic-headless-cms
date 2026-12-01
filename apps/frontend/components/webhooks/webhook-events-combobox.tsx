@@ -138,7 +138,7 @@ export function WebhookEventsCombobox({
                 key={eventId}
                 variant="secondary"
                 size="xs"
-                className="font-mono text-[11px] gap-1 pl-1.5 pr-1 py-0.5 inline-flex items-center max-w-full"
+                className="font-mono text-xs gap-1 pl-1.5 pr-1 py-0.5 inline-flex items-center max-w-full"
               >
                 <span className="truncate">{eventId}</span>
                 <span
@@ -240,7 +240,7 @@ export function WebhookEventsCombobox({
             ) : (
               filteredCategories.map((cat) => (
                 <div key={cat.category} className="space-y-1">
-                  <div className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+                  <div className="px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
                     {cat.category}
                   </div>
                   <div className="space-y-0.5">
@@ -267,7 +267,7 @@ export function WebhookEventsCombobox({
                             <span className="font-mono text-xs font-medium text-foreground">
                               {event.id}
                             </span>
-                            <span className="text-[11px] text-muted-foreground leading-normal">
+                            <span className="text-xs text-muted-foreground leading-normal">
                               {event.description}
                             </span>
                           </div>

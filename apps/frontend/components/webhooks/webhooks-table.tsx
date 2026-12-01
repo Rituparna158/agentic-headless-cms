@@ -258,7 +258,7 @@ export function WebhooksTable() {
                       key={event}
                       variant="secondary"
                       size="xs"
-                      className="text-[10px] font-mono"
+                      className="text-xs font-mono"
                     >
                       {event}
                     </Badge>
