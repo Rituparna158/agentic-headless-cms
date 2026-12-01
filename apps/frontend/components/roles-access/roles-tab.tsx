@@ -3,8 +3,6 @@
 import type { PermissionRecord, RoleRecord, SchemaRecord } from '@repo/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown, Plus, Shield, Sparkles } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { Plus, Shield, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
