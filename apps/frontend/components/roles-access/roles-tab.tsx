@@ -285,7 +285,7 @@ function RoleList({
                 <Badge
                   variant="outline"
                   size="sm"
-                  className="text-[10px] uppercase font-mono shrink-0"
+                  className="text-xs uppercase font-mono shrink-0"
                 >
                   System
                 </Badge>

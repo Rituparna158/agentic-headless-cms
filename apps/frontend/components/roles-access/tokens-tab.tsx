@@ -24,6 +24,7 @@ import {
   listTokens,
   revokeToken,
 } from '@/lib/api/access';
+import { FormattedDate } from '@/components/common/formatted-date';
 
 export function TokensTab() {
   const queryClient = useQueryClient();
@@ -303,7 +304,7 @@ export function TokensTab() {
                 {roles.find((r) => r.id === token.roleId)?.name || 'Unknown'}
               </Badge>
             ),
-            createdAt: new Date(token.createdAt).toLocaleDateString(),
+            createdAt: <FormattedDate date={token.createdAt} />,
             status: token.revokedAt ? (
               <Badge variant="destructive" size="sm">
                 Revoked

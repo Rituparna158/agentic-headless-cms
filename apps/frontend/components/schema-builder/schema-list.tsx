@@ -145,7 +145,7 @@ export function SchemaList() {
               <Badge
                 variant="outline"
                 size="sm"
-                className="text-emerald-600 dark:text-emerald-400 border-emerald-500/20 bg-emerald-500/10 text-[11px] font-medium"
+                className="text-emerald-600 dark:text-emerald-400 border-emerald-500/20 bg-emerald-500/10 text-xs font-medium"
               >
                 Yes
               </Badge>

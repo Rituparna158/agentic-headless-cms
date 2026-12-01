@@ -246,7 +246,7 @@ export function FieldSettingsPanel({
                             <p className="text-xs font-medium leading-none">
                               {opt.label}
                             </p>
-                            <p className="text-[11px] text-muted-foreground mt-0.5 truncate leading-tight">
+                            <p className="text-xs text-muted-foreground mt-0.5 truncate leading-tight">
                               {opt.desc}
                             </p>
                           </div>
@@ -412,7 +412,7 @@ export function FieldSettingsPanel({
                   <p className="text-xs font-medium text-foreground leading-tight">
                     Required
                   </p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-tight">
                     Value is mandatory
                   </p>
                 </div>
@@ -434,7 +434,7 @@ export function FieldSettingsPanel({
                   <p className="text-xs font-medium text-foreground leading-tight">
                     Unique
                   </p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-tight">
                     No duplicates allowed
                   </p>
                 </div>
@@ -456,7 +456,7 @@ export function FieldSettingsPanel({
                   <p className="text-xs font-medium text-foreground leading-tight">
                     Localized
                   </p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-tight">
                     Multi-language
                   </p>
                 </div>
@@ -478,7 +478,7 @@ export function FieldSettingsPanel({
                   <p className="text-xs font-medium text-foreground leading-tight">
                     Repeatable
                   </p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-tight">
                     Array of items
                   </p>
                 </div>
@@ -501,7 +501,7 @@ export function FieldSettingsPanel({
                     <p className="text-xs font-medium text-foreground leading-tight">
                       Multi-line (Textarea)
                     </p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
+                    <p className="text-xs text-muted-foreground mt-0.5 leading-tight">
                       Renders as a comfortable multi-line box for longer
                       summaries and excerpts
                     </p>

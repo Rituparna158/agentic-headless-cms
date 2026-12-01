@@ -40,7 +40,7 @@ export function AgentsView() {
             <Badge
               variant="outline"
               size="sm"
-              className="text-[10px] font-semibold border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+              className="text-xs font-semibold border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
             >
               Under Development
             </Badge>
@@ -76,7 +76,7 @@ export function AgentsView() {
               <div className="text-xs font-semibold text-foreground">
                 Content Drafting
               </div>
-              <div className="text-[11px] text-muted-foreground">
+              <div className="text-xs text-muted-foreground">
                 Draft and refine copy across collections.
               </div>
             </div>
@@ -87,7 +87,7 @@ export function AgentsView() {
               <div className="text-xs font-semibold text-foreground">
                 SEO Optimization
               </div>
-              <div className="text-[11px] text-muted-foreground">
+              <div className="text-xs text-muted-foreground">
                 Automated metadata, slugs, and alt tags.
               </div>
             </div>
@@ -98,7 +98,7 @@ export function AgentsView() {
               <div className="text-xs font-semibold text-foreground">
                 Schema Assistant
               </div>
-              <div className="text-[11px] text-muted-foreground">
+              <div className="text-xs text-muted-foreground">
                 Smart suggestions for models and fields.
               </div>
             </div>

@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from '@repo/shared-ui';
 import { FileText, Layers, Upload } from 'lucide-react';
+import { listSchemas } from '@/lib/api/schemas';
 import { useAuthStore } from '@/stores/auth-store';
 
 /**
@@ -11,6 +13,13 @@ import { useAuthStore } from '@/stores/auth-store';
  */
 export function QuickActions() {
   const user = useAuthStore((state) => state.user);
+  const { data: schemasData, isSuccess } = useQuery({
+    queryKey: ['schemas'],
+    queryFn: () => listSchemas(),
+  });
+  const schemas = schemasData?.data ?? [];
+  const hasNoSchemas = isSuccess && schemas.length === 0;
+
   const isAdmin =
     user?.roles?.some((role) =>
       ['admin', 'super_admin'].includes(role.toLowerCase()),
@@ -28,26 +37,43 @@ export function QuickActions() {
 
   return (
     <div className="flex items-center flex-wrap gap-2 w-full sm:w-auto min-w-0">
-      <Button
-        asChild
-        size="sm"
-        className="h-8 gap-1.5 text-xs font-medium shadow-xs"
-      >
-        <Link href="/content">
+      {hasNoSchemas ? (
+        <Button
+          type="button"
+          size="sm"
+          disabled
+          title={
+            canCreateSchema
+              ? 'Create a content type first before managing entries.'
+              : 'An administrator must create a content type first.'
+          }
+          className="min-h-[44px] sm:min-h-0 sm:h-8 gap-1.5 text-xs font-medium shadow-xs"
+        >
           <FileText className="size-3.5" />
           <span>Manage Content</span>
-        </Link>
-      </Button>
+        </Button>
+      ) : (
+        <Button
+          asChild
+          size="sm"
+          className="min-h-[44px] sm:min-h-0 sm:h-8 gap-1.5 text-xs font-medium shadow-xs"
+        >
+          <Link href="/content">
+            <FileText className="size-3.5" />
+            <span>Manage Content</span>
+          </Link>
+        </Button>
+      )}
 
       {canCreateSchema && (
         <Button
           asChild
-          variant="outline"
+          variant={hasNoSchemas ? 'default' : 'outline'}
           size="sm"
-          className="h-8 gap-1.5 text-xs font-medium border-border/80"
+          className="min-h-[44px] sm:min-h-0 sm:h-8 gap-1.5 text-xs font-medium border-border/80"
         >
           <Link href="/content-types/new">
-            <Layers className="size-3.5 text-muted-foreground" />
+            <Layers className="size-3.5" />
             <span>+ New Content Type</span>
           </Link>
         </Button>
@@ -58,7 +84,7 @@ export function QuickActions() {
           asChild
           variant="outline"
           size="sm"
-          className="h-8 gap-1.5 text-xs font-medium border-border/80"
+          className="min-h-[44px] sm:min-h-0 sm:h-8 gap-1.5 text-xs font-medium border-border/80"
         >
           <Link href="/media">
             <Upload className="size-3.5 text-muted-foreground" />

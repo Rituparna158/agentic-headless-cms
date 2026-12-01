@@ -191,7 +191,7 @@ export function WebhookDeliveriesDrawer({
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-border/40 text-xs">
-            <span className="text-muted-foreground text-[11px] font-medium mr-1 flex items-center gap-1">
+            <span className="text-muted-foreground text-xs font-medium mr-1 flex items-center gap-1">
               <Tag className="size-3" /> Subscribed Events:
             </span>
             {webhook.events.map((evt) => (
@@ -199,7 +199,7 @@ export function WebhookDeliveriesDrawer({
                 key={evt}
                 variant="secondary"
                 size="xs"
-                className="font-mono text-[10px]"
+                className="font-mono text-xs"
               >
                 {evt}
               </Badge>
@@ -334,7 +334,7 @@ export function WebhookDeliveriesDrawer({
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-6 px-2 text-[11px] font-medium gap-1 text-foreground hover:text-primary hover:border-primary/40"
+                          className="h-6 px-2 text-xs font-medium gap-1 text-foreground hover:text-primary hover:border-primary/40"
                           disabled={
                             (replayMutation.isPending &&
                               replayMutation.variables === delivery.id) ||
@@ -362,7 +362,7 @@ export function WebhookDeliveriesDrawer({
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-6 px-2 text-[11px] font-medium gap-1 text-amber-600 border-amber-300 hover:bg-amber-50 dark:text-amber-400 dark:border-amber-800"
+                            className="h-6 px-2 text-xs font-medium gap-1 text-amber-600 border-amber-300 hover:bg-amber-50 dark:text-amber-400 dark:border-amber-800"
                             disabled={retryMutation.isPending}
                             onClick={(e: React.MouseEvent) => {
                               e.stopPropagation();
@@ -427,14 +427,14 @@ export function WebhookDeliveriesDrawer({
                             Dispatched Payload
                           </span>
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-mono">
+                            <span className="text-xs font-mono">
                               Attempt {delivery.attempt} /{' '}
                               {delivery.maxAttempts ?? 3}
                             </span>
                             <Button
                               variant="outline"
                               size="sm"
-                              className="h-6 px-2 text-[11px] font-medium gap-1 text-foreground hover:text-primary hover:border-primary/40"
+                              className="h-6 px-2 text-xs font-medium gap-1 text-foreground hover:text-primary hover:border-primary/40"
                               disabled={
                                 (replayMutation.isPending &&
                                   replayMutation.variables === delivery.id) ||
@@ -462,7 +462,7 @@ export function WebhookDeliveriesDrawer({
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className="h-6 px-2 text-[11px] font-medium gap-1 text-amber-600 border-amber-300 hover:bg-amber-50 dark:text-amber-400 dark:border-amber-800"
+                                  className="h-6 px-2 text-xs font-medium gap-1 text-amber-600 border-amber-300 hover:bg-amber-50 dark:text-amber-400 dark:border-amber-800"
                                   disabled={retryMutation.isPending}
                                   onClick={(e: React.MouseEvent) => {
                                     e.stopPropagation();
@@ -482,7 +482,7 @@ export function WebhookDeliveriesDrawer({
                               )}
                           </div>
                         </div>
-                        <pre className="p-2.5 sm:p-3 bg-muted/60 rounded-md text-[11px] font-mono text-foreground whitespace-pre-wrap break-all leading-relaxed max-w-full overflow-x-hidden">
+                        <pre className="p-2.5 sm:p-3 bg-muted/60 rounded-md text-xs font-mono text-foreground whitespace-pre-wrap break-all leading-relaxed max-w-full overflow-x-hidden">
                           {JSON.stringify(delivery.payload, null, 2)}
                         </pre>
                       </div>

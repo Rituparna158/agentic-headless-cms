@@ -28,6 +28,7 @@ import {
   updateUserRole,
 } from '@/lib/api/access';
 import { UsersTabProps } from '@/types/component.types';
+import { FormattedDate } from '@/components/common/formatted-date';
 import type { UserRecord } from '@repo/types';
 
 export function UsersTab({ isAdmin = false }: UsersTabProps) {
@@ -380,7 +381,7 @@ export function UsersTab({ isAdmin = false }: UsersTabProps) {
                 {roles.find((r) => r.id === user.roleId)?.name ?? '—'}
               </span>
             ),
-            createdAt: new Date(user.createdAt).toLocaleDateString(),
+            createdAt: <FormattedDate date={user.createdAt} />,
             ...(isAdmin
               ? {
                   actions: (

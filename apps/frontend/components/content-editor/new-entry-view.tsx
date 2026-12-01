@@ -122,7 +122,7 @@ export function NewEntryView({ schemaSlug }: { schemaSlug: string }) {
           <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground truncate">
             New {schema.name}
           </h1>
-          <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-muted text-muted-foreground border border-border/60">
+          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-muted text-muted-foreground border border-border/60">
             Draft
           </span>
         </div>

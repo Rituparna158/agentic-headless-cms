@@ -779,7 +779,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                     {selectedLocale}
                   </span>
                   {locales.length > 0 && (
-                    <span className="text-muted-foreground text-[11px] font-normal hidden sm:inline">
+                    <span className="text-muted-foreground text-xs font-normal hidden sm:inline">
                       {locales.find(
                         (l) =>
                           l.code.toLowerCase() === selectedLocale.toLowerCase(),
@@ -795,7 +795,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                   onSelect={() => handleLocaleChange(DEFAULT_LOCALE)}
                 >
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="font-mono uppercase font-bold text-[11px] px-1 py-0.5 rounded bg-muted">
+                    <span className="font-mono uppercase font-bold text-xs px-1 py-0.5 rounded bg-muted">
                       {DEFAULT_LOCALE}
                     </span>
                     <span>Default (English)</span>
@@ -809,7 +809,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                   >
                     <div className="flex items-center justify-between w-full gap-4 text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono uppercase font-bold text-[11px] px-1 py-0.5 rounded bg-muted">
+                        <span className="font-mono uppercase font-bold text-xs px-1 py-0.5 rounded bg-muted">
                           {loc.code}
                         </span>
                         <span
@@ -947,7 +947,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
             {/* Author / Submitter Metadata Display */}
             {entry &&
               (workflowState?.createdBy || workflowState?.submittedBy) && (
-                <div className="hidden md:flex items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/40 border border-border/60 rounded-md px-2 py-1">
+                <div className="hidden md:flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/40 border border-border/60 rounded-md px-2 py-1">
                   {workflowState?.createdBy && (
                     <span
                       className="flex items-center gap-1"
@@ -1025,7 +1025,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                   }
                 >
                   <div className="flex flex-col gap-1 p-1">
-                    <div className="px-2 py-1 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                    <div className="px-2 py-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                       Publishing Mode
                     </div>
                     <DropdownItem
@@ -1047,7 +1047,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                           <Check className="size-3 text-primary ml-auto" />
                         )}
                       </div>
-                      <span className="text-[11px] text-muted-foreground pl-5.5">
+                      <span className="text-xs text-muted-foreground pl-5.5">
                         Routes entry through editorial review and approval
                         before publishing.
                       </span>
@@ -1082,7 +1082,7 @@ export function ContentEntryForm({ schema, entry }: ContentEntryFormProps) {
                           <Check className="size-3 text-primary ml-auto" />
                         )}
                       </div>
-                      <span className="text-[11px] text-muted-foreground pl-5.5">
+                      <span className="text-xs text-muted-foreground pl-5.5">
                         {canPublish
                           ? 'Bypasses review workflow. Authorized publishers can publish directly.'
                           : 'Requires publish permission. Direct publish is restricted to authorized publishers.'}

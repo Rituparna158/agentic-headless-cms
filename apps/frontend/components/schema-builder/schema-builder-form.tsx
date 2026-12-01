@@ -227,6 +227,24 @@ export function SchemaBuilderForm({ schema }: SchemaBuilderFormProps = {}) {
   }
 
   /**
+   * Closes the settings drawer and discards the row if it was left unnamed/untouched.
+   */
+  function handleCloseDrawer() {
+    if (
+      selectedIndex !== null &&
+      selectedIndex >= 0 &&
+      selectedIndex < fieldArray.fields.length
+    ) {
+      const current = form.getValues(`fields.${selectedIndex}`);
+      if (!current?.displayName?.trim() && !current?.apiId?.trim()) {
+        fieldArray.remove(selectedIndex);
+        setSelectedIndex(null);
+      }
+    }
+    setIsDrawerOpen(false);
+  }
+
+  /**
    * Removes a field at the given index and updates the selected field index.
    */
   function handleRemoveField(index: number) {
@@ -591,39 +609,39 @@ export function SchemaBuilderForm({ schema }: SchemaBuilderFormProps = {}) {
                 : 'Create'}
           </Button>
         </div>
-
-        {/* Slide-over Drawer for Field Configuration */}
-        <Drawer
-          isOpen={
-            isDrawerOpen &&
-            selectedIndex !== null &&
-            selectedIndex >= 0 &&
-            selectedIndex < fieldArray.fields.length
-          }
-          onClose={() => setIsDrawerOpen(false)}
-          position="right"
-          size="min(480px, 100vw)"
-          className="w-full max-w-[100vw] sm:max-w-[480px]"
-          title={
-            selectedIndex !== null && selectedIndex < fieldArray.fields.length
-              ? form.watch(`fields.${selectedIndex}.displayName`)
-                ? `Edit Field: ${form.watch(`fields.${selectedIndex}.displayName`)}`
-                : `Field ${selectedIndex + 1} Settings`
-              : 'Field Settings'
-          }
-        >
-          {selectedIndex !== null &&
-            selectedIndex >= 0 &&
-            selectedIndex < fieldArray.fields.length && (
-              <FieldSettingsPanel
-                index={selectedIndex}
-                control={form.control}
-                onRemove={handleRemoveField}
-                onClose={() => setIsDrawerOpen(false)}
-              />
-            )}
-        </Drawer>
       </form>
+
+      {/* Slide-over Drawer for Field Configuration (kept outside <form> so portal events never trigger form submission) */}
+      <Drawer
+        isOpen={
+          isDrawerOpen &&
+          selectedIndex !== null &&
+          selectedIndex >= 0 &&
+          selectedIndex < fieldArray.fields.length
+        }
+        onClose={handleCloseDrawer}
+        position="right"
+        size="min(480px, 100vw)"
+        className="w-full max-w-[100vw] sm:max-w-[480px]"
+        title={
+          selectedIndex !== null && selectedIndex < fieldArray.fields.length
+            ? form.watch(`fields.${selectedIndex}.displayName`)
+              ? `Edit Field: ${form.watch(`fields.${selectedIndex}.displayName`)}`
+              : `Field ${selectedIndex + 1} Settings`
+            : 'Field Settings'
+        }
+      >
+        {selectedIndex !== null &&
+          selectedIndex >= 0 &&
+          selectedIndex < fieldArray.fields.length && (
+            <FieldSettingsPanel
+              index={selectedIndex}
+              control={form.control}
+              onRemove={handleRemoveField}
+              onClose={handleCloseDrawer}
+            />
+          )}
+      </Drawer>
     </FormProvider>
   );
 }
