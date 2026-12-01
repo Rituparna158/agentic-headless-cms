@@ -20,7 +20,7 @@ export default function ResetPasswordPage() {
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Set New Password</CardTitle>
           <CardDescription>
-            Secure your account with a new password
+            Set a new password to access the account
           </CardDescription>
         </CardHeader>
         <CardContent>

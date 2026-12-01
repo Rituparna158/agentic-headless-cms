@@ -2,7 +2,7 @@
 
 import type { PermissionRecord, RoleRecord, SchemaRecord } from '@repo/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, Shield, Sparkles } from 'lucide-react';
+import { ChevronDown, Plus, Shield, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -477,8 +477,8 @@ function RoleDetails({
             Permissions per Content Type
           </h3>
           <p className="text-xs text-muted-foreground">
-            Explicitly authorize CRUD and publishing capabilities across each
-            schema.
+            Create, read, update, delete, and publish permissions across each
+            content type.
           </p>
         </div>
         {hasGlobalWildcard ? (
@@ -486,7 +486,7 @@ function RoleDetails({
             <div className="flex items-center gap-2 text-foreground">
               <Shield className="h-4 w-4 shrink-0 text-primary" />
               <span>
-                <strong>Full Wildcard Access (*)</strong> — Grants all
+                <strong>Full access to all content types</strong> — Grants all
                 permissions across every content type.
               </span>
             </div>
@@ -590,29 +590,39 @@ function RoleDetails({
         </div>
       </div>
 
-      <div className="space-y-2 pb-2">
-        <h3 className="font-semibold text-sm text-foreground">
-          Row-Level Condition (JSON Filter)
-        </h3>
-        <p className="text-xs text-muted-foreground">
-          Applies to all read/write operations for this role (e.g. restrict to
-          author-owned records).
-        </p>
-        <Textarea
-          placeholder='e.g. { "author": "$currentUser" }'
-          className="max-w-xl mb-0"
-          textareaClassName="font-mono text-xs sm:text-sm bg-muted/20"
-          variant="default"
-          value={conditionText}
-          onChange={handleConditionChange}
-          error={jsonError || undefined}
-          minRows={3}
-          maxRows={8}
-        />
-        {jsonError ? (
-          <p className="text-xs text-destructive font-mono mt-1">{jsonError}</p>
-        ) : null}
-      </div>
+      <details
+        className="w-full group rounded-lg border border-border/60 bg-muted/10 p-3.5 text-xs mb-2"
+        open={Boolean(conditionText)}
+      >
+        <summary className="font-semibold text-sm text-foreground cursor-pointer list-none flex items-center justify-between select-none">
+          <div className="flex flex-col text-left">
+            <span>Advanced access condition (JSON filter)</span>
+            <span className="text-xs font-normal text-muted-foreground mt-0.5">
+              Filter records by attribute (e.g. restrict to author-owned
+              records).
+            </span>
+          </div>
+          <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180 shrink-0 ml-2" />
+        </summary>
+        <div className="pt-3 space-y-2">
+          <Textarea
+            placeholder='e.g. { "author": "$currentUser" }'
+            className="max-w-xl mb-0"
+            textareaClassName="font-mono text-xs sm:text-sm bg-muted/20"
+            variant="default"
+            value={conditionText}
+            onChange={handleConditionChange}
+            error={jsonError || undefined}
+            minRows={3}
+            maxRows={8}
+          />
+          {jsonError ? (
+            <p className="text-xs text-destructive font-mono mt-1">
+              {jsonError}
+            </p>
+          ) : null}
+        </div>
+      </details>
     </div>
   );
 }

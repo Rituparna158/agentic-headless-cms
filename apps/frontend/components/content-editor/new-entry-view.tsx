@@ -90,8 +90,8 @@ export function NewEntryView({ schemaSlug }: { schemaSlug: string }) {
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Your role only has view permissions for &quot;{schema.name}&quot;.
-              You cannot create new entries.
+              This role only has view permissions for &quot;{schema.name}&quot;.
+              Entry creation is restricted.
             </p>
             <Button asChild variant="outline">
               <Link href={`/content?type=${schema.slug}`}>

@@ -529,7 +529,7 @@ export interface AdvancedTableProps {
   /**
    * Custom message or component to display when there are no rows.
    *
-   * Default: "No rows match your filter."
+   * Default: "No rows match the filter."
    */
   emptyMessage?: React.ReactNode;
   onRowClick?: (row: AdvancedTableRow, index: number) => void;
@@ -602,7 +602,7 @@ export const AdvancedTable: React.FC<AdvancedTableProps> = ({
   onSortChange: manualOnSortChange,
   onSearchChange: manualOnSearchChange,
   searchValue,
-  emptyMessage = 'No rows match your filter.',
+  emptyMessage = 'No rows match the filter.',
   onRowClick,
 }) => {
   const effectiveRows = rows;
@@ -969,7 +969,7 @@ export const AdvancedTable: React.FC<AdvancedTableProps> = ({
           )}
 
           {/* Pagination Controls */}
-          {enablePagination && (
+          {enablePagination && totalFilteredCount > 0 && (
             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-foreground">
@@ -997,7 +997,7 @@ export const AdvancedTable: React.FC<AdvancedTableProps> = ({
       <div className="flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-muted-foreground bg-muted/5 border-b border-border">
           <span>{paginationSummaryText}</span>
-          {enablePagination && totalPages > 0 && (
+          {enablePagination && totalPages > 0 && totalFilteredCount > 0 && (
             <span>
               Page {activePage} of {totalPages}
             </span>
@@ -1063,7 +1063,7 @@ export const AdvancedTable: React.FC<AdvancedTableProps> = ({
         </div>
 
         {/* Pagination controls */}
-        {enablePagination && totalPages > 1 && (
+        {enablePagination && totalPages > 1 && totalFilteredCount > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 border-t border-border bg-muted/10">
             <div className="text-xs text-muted-foreground font-medium">
               {paginationSummaryText}

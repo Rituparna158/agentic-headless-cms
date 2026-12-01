@@ -422,6 +422,7 @@ export function UsersTab({ isAdmin = false }: UsersTabProps) {
           manualPagination={true}
           page={page}
           pageCount={usersData?.meta?.pagination?.pageCount ?? 1}
+          totalCount={usersData?.meta?.pagination?.total ?? users.length}
           pageSize={pageSize}
           rowsPerPageOptions={[5, 10, 20, 25, 50]}
           onPageSizeChange={(newSize: number) => {
@@ -429,7 +430,11 @@ export function UsersTab({ isAdmin = false }: UsersTabProps) {
             setPage(1);
           }}
           onPageChange={(newPage: number) => setPage(newPage)}
-          emptyMessage="No users match your search criteria."
+          emptyMessage={
+            search
+              ? 'No users match the search filter.'
+              : 'No users configured yet.'
+          }
         />
       </div>
     </div>

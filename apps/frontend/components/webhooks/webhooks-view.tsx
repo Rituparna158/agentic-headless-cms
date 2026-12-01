@@ -42,7 +42,7 @@ export function WebhooksView() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Your role does not have permission to configure external webhooks
+              This role does not have permission to configure external webhooks
               or integrations.
             </p>
           </CardContent>

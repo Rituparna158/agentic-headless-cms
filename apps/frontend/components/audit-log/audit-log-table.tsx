@@ -509,7 +509,11 @@ export function AuditLogTable() {
               setPageSize(newSize);
               setPage(1);
             }}
-            emptyMessage="No audit logs match your search or filter criteria."
+            emptyMessage={
+              hasActiveFilters
+                ? 'No audit logs match the active search or filter criteria.'
+                : 'No audit logs recorded yet.'
+            }
           />
         )}
       </div>

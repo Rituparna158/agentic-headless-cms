@@ -330,8 +330,8 @@ export function ApprovalsView() {
             <CardTitle>Review Access Required</CardTitle>
             <CardDescription>
               The Approvals queue is reserved for Editors and Administrators.
-              You can track the status of your submissions directly within the
-              Content Manager.
+              Submission status can be tracked directly within the Content
+              Manager.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -393,8 +393,8 @@ export function ApprovalsView() {
               All Caught Up!
             </CardTitle>
             <CardDescription className="text-xs max-w-sm">
-              There are no content items currently waiting for your review. Any
-              new submission from team members will appear here.
+              No content items are waiting for review. Any new submission from
+              team members will appear here.
             </CardDescription>
           </CardHeader>
         </Card>
@@ -413,7 +413,7 @@ export function ApprovalsView() {
           defaultSortDirection="desc"
           emptyMessage={
             searchQuery
-              ? 'No pending review items match your search filter.'
+              ? 'No pending review items match the search filter.'
               : 'No pending review items found.'
           }
           className="rounded-xl border border-border/60 bg-card overflow-hidden shadow-2xs"

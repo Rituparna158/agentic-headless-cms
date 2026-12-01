@@ -88,9 +88,7 @@ describe('ApprovalsPage', () => {
 
     expect(await screen.findByText('All Caught Up!')).toBeInTheDocument();
     expect(
-      screen.getByText(
-        /There are no content items currently waiting for your review/i,
-      ),
+      screen.getByText(/No content items are waiting for review/i),
     ).toBeInTheDocument();
   });
 

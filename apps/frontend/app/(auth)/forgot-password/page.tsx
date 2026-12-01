@@ -18,7 +18,7 @@ export default function ForgotPasswordPage() {
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Reset Password</CardTitle>
-          <CardDescription>Get back access to your account</CardDescription>
+          <CardDescription>Request a password reset link</CardDescription>
         </CardHeader>
         <CardContent>
           <ForgotPasswordForm />
