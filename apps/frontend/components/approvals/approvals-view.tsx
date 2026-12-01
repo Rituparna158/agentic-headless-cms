@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { getPendingReviews, transitionEntry } from '@/lib/api/workflows';
+import { FormattedDate } from '@/components/common/formatted-date';
 import { useAuthStore } from '@/stores/auth-store';
 import type { PendingReviewItem, PendingReviewsResult } from '@repo/types';
 import {
@@ -217,7 +218,7 @@ export function ApprovalsView() {
 
       return {
         schema: (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground text-[11px] font-medium border border-border/60">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground text-xs font-medium border border-border/60">
             <Layers className="size-3 text-muted-foreground" />
             <span>{item.schemaName}</span>
           </span>
@@ -232,7 +233,7 @@ export function ApprovalsView() {
         ),
         stage: (
           <span
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border"
             style={{
               borderColor: `${item.stageColor || '#f59e0b'}40`,
               backgroundColor: `${item.stageColor || '#f59e0b'}15`,
@@ -257,11 +258,7 @@ export function ApprovalsView() {
         updatedAt: (
           <div className="flex items-center gap-1.5 text-muted-foreground whitespace-nowrap text-xs">
             <Clock className="size-3" />
-            <span>
-              {item.updatedAt
-                ? new Date(item.updatedAt).toLocaleDateString()
-                : 'Recently'}
-            </span>
+            <FormattedDate date={item.updatedAt} relative fallback="Recently" />
           </div>
         ),
         actions: (
@@ -444,7 +441,7 @@ export function ApprovalsView() {
                 <span className="font-semibold block">
                   {requestChangesItem.title} ({requestChangesItem.schemaName})
                 </span>
-                <span className="text-muted-foreground block text-[11px]">
+                <span className="text-muted-foreground block text-xs">
                   Requesting changes will return this entry to the author in
                   Draft status for corrections.
                 </span>

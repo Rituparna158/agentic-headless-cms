@@ -19,6 +19,7 @@ import {
 import { listWorkflows, deleteWorkflow } from '@/lib/api/workflows';
 import { listSchemas } from '@/lib/api/schemas';
 import { ConfirmDialog } from '@/components/confirm-dialog';
+import { FormattedDate } from '@/components/common/formatted-date';
 import { WorkflowBuilderDrawer } from './workflow-builder-drawer';
 import type { WorkflowRecord, SchemaRecord } from '@repo/types';
 import {
@@ -184,7 +185,7 @@ export function WorkflowsList() {
                 {stat.value.toLocaleString()}
               </CardContent>
 
-              <div className="text-[11px] text-muted-foreground flex items-center gap-1">
+              <div className="text-xs text-muted-foreground flex items-center gap-1">
                 <span>{stat.description}</span>
               </div>
             </Card>
@@ -282,7 +283,7 @@ export function WorkflowsList() {
                         <Badge
                           variant="outline"
                           size="sm"
-                          className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20 uppercase tracking-wide"
+                          className="text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20 uppercase tracking-wide"
                         >
                           Default
                         </Badge>
@@ -300,7 +301,7 @@ export function WorkflowsList() {
                     <Badge
                       variant="outline"
                       size="sm"
-                      className="text-[11px] font-medium bg-muted/30 border-border/70 shrink-0"
+                      className="text-xs font-medium bg-muted/30 border-border/70 shrink-0"
                     >
                       {wf.stages?.length || 0} stages
                     </Badge>
@@ -322,7 +323,7 @@ export function WorkflowsList() {
                     <Badge
                       variant="secondary"
                       size="sm"
-                      className="text-[11px] font-medium shrink-0"
+                      className="text-xs font-medium shrink-0"
                     >
                       {wf.assignedSchemaIds?.length || 0} Content Types Linked
                     </Badge>
@@ -335,13 +336,7 @@ export function WorkflowsList() {
                 ),
                 updatedAt: (
                   <div className="py-1 text-xs text-muted-foreground">
-                    {wf.updatedAt
-                      ? new Date(wf.updatedAt).toLocaleDateString(undefined, {
-                          month: 'short',
-                          day: 'numeric',
-                          year: 'numeric',
-                        })
-                      : '—'}
+                    <FormattedDate date={wf.updatedAt} />
                   </div>
                 ),
                 actions: (

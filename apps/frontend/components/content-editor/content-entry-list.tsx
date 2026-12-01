@@ -16,22 +16,9 @@ import { listContentEntries } from '@/lib/api/content';
 import { getWorkflowBySchemaId } from '@/lib/api/workflows';
 import type { ContentEntryListProps } from '@/types/component.types';
 import { pickTitleField } from '@/utils/schema';
+import { FormattedDate } from '@/components/common/formatted-date';
 import { ContentEntryRowActions } from './content-entry-row-actions';
 import { MediaThumbnailCell } from './media-thumbnail-cell';
-
-function formatDateTime(dateStr?: string | null): string {
-  if (!dateStr) return '—';
-  const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return '—';
-  const pad = (n: number) => n.toString().padStart(2, '0');
-  const day = pad(d.getDate());
-  const month = pad(d.getMonth() + 1);
-  const year = d.getFullYear();
-  const hours = pad(d.getHours());
-  const minutes = pad(d.getMinutes());
-  const seconds = pad(d.getSeconds());
-  return `${day}/${month}/${year}, ${hours}:${minutes}:${seconds}`;
-}
 
 function getWorkflowStageBadge(stage?: string | null) {
   const normalized = (stage || 'draft').toLowerCase().replace(/[\s-]+/g, '_');
@@ -40,7 +27,7 @@ function getWorkflowStageBadge(stage?: string | null) {
       <Badge
         variant="outline"
         size="sm"
-        className="text-[11px] font-medium border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+        className="text-xs font-medium border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
       >
         Draft
       </Badge>
@@ -51,7 +38,7 @@ function getWorkflowStageBadge(stage?: string | null) {
       <Badge
         variant="outline"
         size="sm"
-        className="text-[11px] font-medium border-amber-400 bg-amber-500/15 text-amber-700 dark:border-amber-500/30 dark:text-amber-400"
+        className="text-xs font-medium border-amber-400 bg-amber-500/15 text-amber-700 dark:border-amber-500/30 dark:text-amber-400"
       >
         In Review
       </Badge>
@@ -62,7 +49,7 @@ function getWorkflowStageBadge(stage?: string | null) {
       <Badge
         variant="outline"
         size="sm"
-        className="text-[11px] font-medium border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:border-emerald-500/30 dark:text-emerald-400"
+        className="text-xs font-medium border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:border-emerald-500/30 dark:text-emerald-400"
       >
         Approved
       </Badge>
@@ -72,7 +59,7 @@ function getWorkflowStageBadge(stage?: string | null) {
     <Badge
       variant="outline"
       size="sm"
-      className="text-[11px] font-medium border-primary/30 bg-primary/10 text-primary capitalize"
+      className="text-xs font-medium border-primary/30 bg-primary/10 text-primary capitalize"
     >
       {stage?.replace(/_/g, ' ') || 'Draft'}
     </Badge>
@@ -305,7 +292,7 @@ export function ContentEntryList({ schema }: ContentEntryListProps) {
                 {entry.status === 'published' ? 'Published' : 'Draft'}
               </Badge>
             ),
-            updatedAt: formatDateTime(entry.updatedAt),
+            updatedAt: <FormattedDate date={entry.updatedAt} relative />,
             actions: (
               <div className="flex items-center justify-end">
                 <ContentEntryRowActions
