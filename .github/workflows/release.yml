@@ -50,16 +50,6 @@ jobs:
       - name: Auto-generate Changeset from Conventional Commits
         run: pnpm changeset:autogenerate
 
-      - name: Commit auto-generated changesets (if any)
-        run: |
-          git add .changeset/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(changeset): auto-generate release changesets [skip ci]"
-            git push
-          else
-            echo "No new changesets generated."
-          fi
-
       - name: Create Release Pull Request or Publish
         id: changesets
         uses: changesets/action@v1.4.1
