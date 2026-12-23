@@ -1,5 +1,5 @@
 /**
- * Next.js App Router SDK for Agentic Headless CMS , server only
+ * Next.js App Router SDK for ArkaCMS , server only
  */
 
 export {

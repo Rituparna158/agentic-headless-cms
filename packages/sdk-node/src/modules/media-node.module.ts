@@ -2,7 +2,7 @@ import {
   MediaModule,
   type HttpTransport,
   type UploadMediaOptions,
-} from '@mindfiredigital/sdk-core';
+} from '@mindfiredigital/arkacms-core';
 import type { MediaAsset } from '@repo/types';
 import { readFileSync } from 'fs';
 import { basename, extname } from 'path';

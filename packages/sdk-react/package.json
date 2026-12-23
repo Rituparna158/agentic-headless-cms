@@ -1,12 +1,12 @@
 {
-  "name": "@mindfiredigital/sdk-react",
-  "version": "0.1.0",
+  "name": "@mindfiredigital/arkacms-react",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "author": "Mindfire Digital",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mindfiredigital/agentic-headless-cms.git",
+    "url": "https://github.com/mindfiredigital/ArkaCMS.git",
     "directory": "packages/sdk-react"
   },
   "publishConfig": {
@@ -36,12 +36,12 @@
     "README.md"
   ],
   "peerDependencies": {
-    "@mindfiredigital/sdk-core": "*",
+    "@mindfiredigital/arkacms-core": "*",
     "@tanstack/react-query": "^5.0.0",
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@mindfiredigital/sdk-core": "workspace:*",
+    "@mindfiredigital/arkacms-core": "workspace:*",
     "@repo/eslint-config": "workspace:*",
     "@repo/types": "workspace:*",
     "@repo/typescript-config": "workspace:*",

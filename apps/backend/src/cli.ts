@@ -27,7 +27,7 @@ async function startMfaVerificationServer(
     void (async () => {
       const app = express();
       app.use(express.urlencoded({ extended: true }));
-      const url = otp.keyuri(email, 'Agentic Headless CMS', secret);
+      const url = otp.keyuri(email, 'ArkaCMS', secret);
       const qrDataUrl = await QRCode.toDataURL(url);
       app.get('/', (req, res) => {
         res.send(`

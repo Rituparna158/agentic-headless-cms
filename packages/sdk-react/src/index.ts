@@ -5,4 +5,4 @@ export * from './hooks/useAuth.js';
 export * from './constants.js';
 export * from './types.js';
 export * from './hooks/useMedia.js';
-export { toPlainText } from '@mindfiredigital/sdk-core';
+export { toPlainText } from '@mindfiredigital/arkacms-core';

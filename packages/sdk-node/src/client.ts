@@ -1,4 +1,7 @@
-import { AgenticCmsClient, type ClientConfig } from '@mindfiredigital/sdk-core';
+import {
+  AgenticCmsClient,
+  type ClientConfig,
+} from '@mindfiredigital/arkacms-core';
 import { AdminModule } from './modules/admin.module.js';
 import { NodeMediaModule } from './modules/media-node.module.js';
 

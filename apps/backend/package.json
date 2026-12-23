@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "0.0.1",
-  "description": "Agentic Headless CMS — core API (Express)",
+  "description": "ArkaCMS — core API (Express)",
   "author": "",
   "type": "module",
   "private": true,

@@ -1,12 +1,12 @@
 {
-  "name": "@mindfiredigital/sdk-codegen",
-  "version": "0.1.0",
+  "name": "@mindfiredigital/arkacms-codegen",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "author": "Mindfire Digital",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mindfiredigital/agentic-headless-cms.git",
+    "url": "https://github.com/mindfiredigital/ArkaCMS.git",
     "directory": "packages/sdk-codegen"
   },
   "publishConfig": {

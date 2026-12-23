@@ -1,4 +1,7 @@
-import { AgenticCmsClient, type ClientConfig } from '@mindfiredigital/sdk-core';
+import {
+  AgenticCmsClient,
+  type ClientConfig,
+} from '@mindfiredigital/arkacms-core';
 import { resolveEnvConfig } from './utils/config.js';
 
 let _client: AgenticCmsClient<Record<string, unknown>> | null = null;

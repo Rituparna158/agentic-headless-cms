@@ -353,7 +353,7 @@ export class AuthService {
         throw new BadRequestError('User not found');
       }
       const secret = authenticator.generateSecret();
-      const keyuri = authenticator.keyuri(user.email, 'Agentic CMS', secret);
+      const keyuri = authenticator.keyuri(user.email, 'ArkaCMS', secret);
       const qrCode = await QRCode.toDataURL(keyuri);
       await authRepository.updateMfaSecret(userId, secret);
       logger.info(

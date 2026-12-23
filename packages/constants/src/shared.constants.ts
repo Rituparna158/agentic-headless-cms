@@ -82,8 +82,8 @@ export type AdminRole = (typeof ADMIN_ROLES)[number];
 
 export const EMAIL_TEMPLATES = {
   INVITE: {
-    SUBJECT: 'You have been invited to Agentic CMS',
-    HTML: `<p>Hello {{firstName}},</p><p>You have been invited to join Agentic CMS. Please click the link below to set your password and activate your account:</p><p><a href="{{inviteUrl}}">{{inviteUrl}}</a></p><p>This link will expire in 48 hours.</p>`,
-    TEXT: `Hello {{firstName}},\n\nYou have been invited to join Agentic CMS. Please click the link below to set your password and activate your account:\n\n{{inviteUrl}}\n\nThis link will expire in 48 hours.`,
+    SUBJECT: 'You have been invited to ArkaCMS',
+    HTML: `<p>Hello {{firstName}},</p><p>You have been invited to join ArkaCMS. Please click the link below to set your password and activate your account:</p><p><a href="{{inviteUrl}}">{{inviteUrl}}</a></p><p>This link will expire in 48 hours.</p>`,
+    TEXT: `Hello {{firstName}},\n\nYou have been invited to join ArkaCMS. Please click the link below to set your password and activate your account:\n\n{{inviteUrl}}\n\nThis link will expire in 48 hours.`,
   },
 } as const;

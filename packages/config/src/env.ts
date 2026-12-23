@@ -47,7 +47,7 @@ const baseEnvSchema = z.object({
   SMTP_PORT: z.coerce.number().int().positive().default(587),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
-  EMAIL_FROM: z.string().default('"Agentic CMS" <noreply@agentic-cms.com>'),
+  EMAIL_FROM: z.string().default('"ArkaCMS" <noreply@agentic-cms.com>'),
   SUPPORT_EMAIL: z.email().optional(),
 
   STORAGE_ADAPTER: z.enum(['local', 's3']).default('local'),

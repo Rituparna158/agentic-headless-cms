@@ -1,1 +1,1 @@
-export { toPlainText } from '@mindfiredigital/sdk-core';
+export { toPlainText } from '@mindfiredigital/arkacms-core';

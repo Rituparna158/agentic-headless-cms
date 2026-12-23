@@ -1,12 +1,12 @@
 {
-  "name": "@mindfiredigital/sdk-node",
-  "version": "0.1.0",
+  "name": "@mindfiredigital/arkacms-node",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "author": "Mindfire Digital",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mindfiredigital/agentic-headless-cms.git",
+    "url": "https://github.com/mindfiredigital/ArkaCMS.git",
     "directory": "packages/sdk-node"
   },
   "publishConfig": {
@@ -36,7 +36,7 @@
     "README.md"
   ],
   "dependencies": {
-    "@mindfiredigital/sdk-core": "workspace:*"
+    "@mindfiredigital/arkacms-core": "workspace:*"
   },
   "devDependencies": {
     "@repo/types": "workspace:*",
