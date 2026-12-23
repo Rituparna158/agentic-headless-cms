@@ -1,6 +1,6 @@
 Hello {{firstName}},
 
-You have been invited to join Agentic CMS. Please click the link below to set your password and activate your account:
+You have been invited to join ArkaCMS. Please click the link below to set your password and activate your account:
 
 {{inviteUrl}}
 
