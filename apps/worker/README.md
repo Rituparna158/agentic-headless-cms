@@ -1,6 +1,6 @@
-# Worker — Agentic Headless CMS Background Queue Worker
+# Worker — ArkaCMS Background Queue Worker
 
-Background worker application for the Agentic Headless CMS. Powered by **BullMQ** and **Redis** to execute asynchronous, compute-heavy jobs outside of the main HTTP request/response cycle.
+Background worker application for ArkaCMS. Powered by **BullMQ** and **Redis** to execute asynchronous, compute-heavy jobs outside of the main HTTP request/response cycle.
 
 ---
 

@@ -1,13 +1,13 @@
-# @mindfiredigital/sdk-react
+# @mindfiredigital/arkacms-react
 
-The official React hooks and provider for **Agentic Headless CMS**, powered by TanStack React Query.
+The official React hooks and provider for **ArkaCMS**, powered by TanStack React Query.
 
 ## Installation
 
 ```bash
-npm install @mindfiredigital/sdk-react @mindfiredigital/sdk-core @tanstack/react-query
+npm install @mindfiredigital/arkacms-react @mindfiredigital/arkacms-core @tanstack/react-query
 # or
-pnpm add @mindfiredigital/sdk-react @mindfiredigital/sdk-core @tanstack/react-query
+pnpm add @mindfiredigital/arkacms-react @mindfiredigital/arkacms-core @tanstack/react-query
 ```
 
 ## Quickstart
@@ -18,7 +18,7 @@ Wrap your application tree in `<CmsProvider>`:
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { CmsProvider } from '@mindfiredigital/sdk-react';
+import { CmsProvider } from '@mindfiredigital/arkacms-react';
 import App from './App';
 
 const queryClient = new QueryClient();
@@ -43,7 +43,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 By default, the `useContentList` hook retrieves **only published entries** for public consumers:
 
 ```tsx
-import { useContentList } from '@mindfiredigital/sdk-react';
+import { useContentList } from '@mindfiredigital/arkacms-react';
 
 function BlogFeed() {
   // Returns published articles by default
@@ -71,10 +71,10 @@ function BlogFeed() {
 
 ## Working with Relation Fields
 
-Relation fields in Agentic CMS store the UUID of the related entry:
+Relation fields in ArkaCMS store the UUID of the related entry:
 
 ```tsx
-import { useContentEntry } from '@mindfiredigital/sdk-react';
+import { useContentEntry } from '@mindfiredigital/arkacms-react';
 
 function ArticleWithAuthor({ articleId }: { articleId: string }) {
   const { data: article } = useContentEntry('articles', articleId);

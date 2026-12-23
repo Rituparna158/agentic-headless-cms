@@ -1,6 +1,6 @@
 # agentic-cms Helm chart
 
-Deploys the Agentic Headless CMS backend (Express API) and frontend (Next.js
+Deploys the ArkaCMS backend (Express API) and frontend (Next.js
 admin UI) to Kubernetes. Targets Kubernetes 1.28+.
 
 Postgres and Redis are **not** part of this chart — they're assumed to be

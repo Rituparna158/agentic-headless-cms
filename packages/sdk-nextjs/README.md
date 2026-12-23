@@ -1,13 +1,13 @@
-# @mindfiredigital/sdk-nextjs
+# @mindfiredigital/arkacms-nextjs
 
-The official Next.js App Router SDK for **Agentic Headless CMS**, designed for React Server Components, Server Actions, and Draft Mode preview.
+The official Next.js App Router SDK for **ArkaCMS**, designed for React Server Components, Server Actions, and Draft Mode preview.
 
 ## Installation
 
 ```bash
-npm install @mindfiredigital/sdk-nextjs @mindfiredigital/sdk-core
+npm install @mindfiredigital/arkacms-nextjs @mindfiredigital/arkacms-core
 # or
-pnpm add @mindfiredigital/sdk-nextjs @mindfiredigital/sdk-core
+pnpm add @mindfiredigital/arkacms-nextjs @mindfiredigital/arkacms-core
 ```
 
 ## Configuration
@@ -27,7 +27,10 @@ CMS_APP_ID=HEADLESS_CMS
 Fetch content directly inside any React Server Component:
 
 ```tsx
-import { getContentList, getContentEntry } from '@mindfiredigital/sdk-nextjs';
+import {
+  getContentList,
+  getContentEntry,
+} from '@mindfiredigital/arkacms-nextjs';
 
 export default async function BlogPage() {
   const { data: articles } = await getContentList('articles', {
@@ -67,7 +70,7 @@ Pass `draft: true` when Draft Mode is enabled to preview unpublished content:
 
 ```tsx
 import { draftMode } from 'next/headers';
-import { getContentEntry } from '@mindfiredigital/sdk-nextjs';
+import { getContentEntry } from '@mindfiredigital/arkacms-nextjs';
 
 export default async function ArticlePage({
   params,
@@ -97,7 +100,7 @@ export default async function ArticlePage({
 Relation fields store the **UUID of the related entry**:
 
 ```tsx
-import { getContentEntry } from '@mindfiredigital/sdk-nextjs';
+import { getContentEntry } from '@mindfiredigital/arkacms-nextjs';
 
 export default async function Article({ id }: { id: string }) {
   const article = await getContentEntry('articles', id);
@@ -127,7 +130,7 @@ If your schema defines a non-title field first (such as `slug`), pass explicit f
 
 ```tsx
 import { draftMode } from 'next/headers';
-import { generateMetadataFromEntry } from '@mindfiredigital/sdk-nextjs';
+import { generateMetadataFromEntry } from '@mindfiredigital/arkacms-nextjs';
 
 export async function generateMetadata({
   params,
@@ -185,7 +188,7 @@ Rich-text fields in Headless CMS are stored as serialized **Lexical editor JSON*
 Use the exported `toPlainText` helper to extract clean plain text (supporting serialized Lexical JSON, parsed Lexical objects, and HTML strings) for excerpts or metadata, or render the parsed Lexical state with `@lexical/react`:
 
 ```tsx
-import { toPlainText } from '@mindfiredigital/sdk-nextjs';
+import { toPlainText } from '@mindfiredigital/arkacms-nextjs';
 
 const summary = toPlainText(article.data.body);
 ```
@@ -202,7 +205,7 @@ If your Next.js 16 app enables `experimental.cacheComponents: true` (or `cacheCo
 ```tsx
 import { Suspense } from 'react';
 import { draftMode } from 'next/headers';
-import { getContentList } from '@mindfiredigital/sdk-nextjs';
+import { getContentList } from '@mindfiredigital/arkacms-nextjs';
 
 async function ArticlesSection() {
   const { isEnabled: isDraft } = await draftMode();

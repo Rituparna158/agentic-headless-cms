@@ -1,13 +1,13 @@
-# @mindfiredigital/sdk-codegen
+# @mindfiredigital/arkacms-codegen
 
-CLI code generation utility for **Agentic Headless CMS**. Generates TypeScript types directly from live CMS schemas.
+CLI code generation utility for **ArkaCMS**. Generates TypeScript types directly from live CMS schemas.
 
 ## Installation
 
 ```bash
-npm install -D @mindfiredigital/sdk-codegen
+npm install -D @mindfiredigital/arkacms-codegen
 # or run via npx
-npx @mindfiredigital/sdk-codegen --help
+npx @mindfiredigital/arkacms-codegen --help
 ```
 
 ## Usage
@@ -32,7 +32,7 @@ npx cms-codegen --url http://localhost:3000/api/v1 --output ./types/cms.ts
 The generator emits entry interfaces, `export type CmsContentMap`, and `MediaAsset`:
 
 ```ts
-import { getCmsClient } from '@mindfiredigital/sdk-nextjs';
+import { getCmsClient } from '@mindfiredigital/arkacms-nextjs';
 import type { CmsContentMap } from './types/cms';
 
 const client = getCmsClient<CmsContentMap>();

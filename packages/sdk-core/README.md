@@ -1,19 +1,19 @@
-# @mindfiredigital/sdk-core
+# @mindfiredigital/arkacms-core
 
-The official core TypeScript/JavaScript client SDK for **Agentic Headless CMS**.
+The official core TypeScript/JavaScript client SDK for **ArkaCMS**.
 
 ## Installation
 
 ```bash
-npm install @mindfiredigital/sdk-core
+npm install @mindfiredigital/arkacms-core
 # or
-pnpm add @mindfiredigital/sdk-core
+pnpm add @mindfiredigital/arkacms-core
 ```
 
 ## Quickstart
 
 ```typescript
-import { createClient } from '@mindfiredigital/sdk-core';
+import { createClient } from '@mindfiredigital/arkacms-core';
 
 const client = createClient({
   baseUrl: 'http://localhost:3000/api/v1',

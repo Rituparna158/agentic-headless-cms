@@ -1,6 +1,6 @@
-# Frontend — Agentic Headless CMS Admin UI
+# Frontend — ArkaCMS Admin UI
 
-Next.js 15 (App Router) visual admin dashboard for the Agentic Headless CMS. Built with TypeScript, Tailwind CSS, `@mindfiredigital/ignix-ui`, shadcn/ui primitives, Lexical Rich Text Editor, Zustand for client state, and TanStack React Query for server-state caching.
+Next.js 15 (App Router) visual admin dashboard for ArkaCMS. Built with TypeScript, Tailwind CSS, `@mindfiredigital/ignix-ui`, shadcn/ui primitives, Lexical Rich Text Editor, Zustand for client state, and TanStack React Query for server-state caching.
 
 > **First time setting up the whole project?** Follow the root [README.md](../../README.md#getting-started-first-time-setup) — it covers Docker, environment variables, migrations, and seeding for the full stack. This document covers frontend-specific details.
 

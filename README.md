@@ -1,6 +1,6 @@
-# Agentic Headless CMS
+# ArkaCMS
 
-Welcome to the **Agentic Headless CMS**! This project is a modular, API-first content management system designed to be operated collaboratively by both **human editors and autonomous AI agents**.
+Welcome to **ArkaCMS**! This project is a modular, API-first content management system designed to be operated collaboratively by both **human editors and autonomous AI agents**.
 
 ---
 
@@ -11,7 +11,7 @@ Welcome to the **Agentic Headless CMS**! This project is a modular, API-first co
 Unlike a traditional CMS (like WordPress or Drupal) where the content database, admin dashboard, and public website templates are tightly coupled, a **Headless CMS** separates the content repository and management backend from the frontend presentation layer:
 
 - **Backend & APIs:** The core CMS validates, manages, and stores content, exposing it through clean REST (`/api/v1`) and GraphQL (`/graphql`) endpoints.
-- **Frontend Independence:** Any client application—a Next.js website, mobile app (iOS/Android), or external service—can fetch and render the exact same content from one central system using our client SDKs (`@mindfiredigital/sdk-react`, `@mindfiredigital/sdk-nextjs`, `@mindfiredigital/sdk-node`, `@mindfiredigital/sdk-core`).
+- **Frontend Independence:** Any client application—a Next.js website, mobile app (iOS/Android), or external service—can fetch and render the exact same content from one central system using our client SDKs (`@mindfiredigital/arkacms-react`, `@mindfiredigital/arkacms-nextjs`, `@mindfiredigital/arkacms-node`, `@mindfiredigital/arkacms-core`).
 
 ---
 
@@ -33,8 +33,8 @@ This project uses a modern monorepo setup powered by **Turborepo** and **pnpm**:
 ### Applications (`apps/`)
 
 - **apps/cms-ui**: Visual studio and page builder dashboard built with Vite 6, React 19, Tailwind CSS, and GrapesJS (default port: `3003`).
-- **apps/frontend**: The visual admin dashboard built with Next.js 15 (App Router), Tailwind CSS, and shadcn/ui (default port: `3001`).
-- **apps/backend**: The core backend API built with Express, supporting REST (`/api/v1`), GraphQL, MCP server, authentication, and RBAC (default port: `3000`).
+- **apps/frontend**: **Arka Core**, the visual admin dashboard built with Next.js 15 (App Router), Tailwind CSS, and shadcn/ui (default port: `3001`).
+- **apps/backend**: **Arka Core**, the core backend API built with Express, supporting REST (`/api/v1`), GraphQL, MCP server, authentication, and RBAC (default port: `3000`).
 - **apps/worker**: Background queue worker powered by BullMQ and Redis for async media transformations (Sharp) and event jobs.
 
 ### SDKs & Client Libraries (`packages/`)
@@ -73,8 +73,8 @@ Run the complete platform locally or on a production server using Docker Compose
 1. **Clone the repository and set up environment:**
 
    ```bash
-   git clone https://github.com/mindfiredigital/agentic-headless-cms.git
-   cd agentic-headless-cms
+   git clone https://github.com/mindfiredigital/ArkaCMS
+   cd ArkaCMS
    cp .env.example .env
    ```
 
@@ -157,8 +157,8 @@ You can run the platform in two ways:
 
 7. **Access application endpoints**:
    - **CMS UI Studio:** [http://localhost:3003](http://localhost:3003)
-   - **Admin Dashboard:** [http://localhost:3001](http://localhost:3001)
-   - **Backend API:** [http://localhost:3000/api/v1](http://localhost:3000/api/v1)
+   - **Arka Core (Admin Dashboard):** [http://localhost:3001](http://localhost:3001)
+   - **Arka Core (Backend API):** [http://localhost:3000/api/v1](http://localhost:3000/api/v1)
    - **Swagger API Docs:** [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
    - **GraphQL Playground:** [http://localhost:3000/graphql](http://localhost:3000/graphql)
 
@@ -190,9 +190,9 @@ Run the complete platform via Docker Compose (ideal for pre-release testing, sta
    ```
 
 4. **Access the unified Gateway (Port 80)**:
-   - **Frontend Web App**: [http://localhost/](http://localhost/)
+   - **Arka Core (Frontend Web App)**: [http://localhost/](http://localhost/)
    - **CMS UI Studio**: [http://localhost/admin](http://localhost/admin) (or [http://cms.localhost/](http://cms.localhost/))
-   - **Backend API**: [http://localhost/api/v1](http://localhost/api/v1)
+   - **Arka Core (Backend API)**: [http://localhost/api/v1](http://localhost/api/v1)
    - **Gateway Health**: [http://localhost/healthz](http://localhost/healthz)
 
 ---
@@ -216,12 +216,12 @@ Run the complete platform via Docker Compose (ideal for pre-release testing, sta
 External frontend applications (React, Next.js, Remix, Astro, Node.js) can consume published content directly using our client SDKs:
 
 ```bash
-npm install @mindfiredigital/sdk-core @mindfiredigital/sdk-react
+npm install @mindfiredigital/arkacms-core @mindfiredigital/arkacms-react
 ```
 
-````tsx
+```tsx
 import React from 'react';
-import { CmsProvider, useContentList } from '@mindfiredigital/sdk-react';
+import { CmsProvider, useContentList } from '@mindfiredigital/arkacms-react';
 
 function ArticleList() {
   const {
@@ -249,6 +249,7 @@ export default function App() {
     </CmsProvider>
   );
 }
+```
 
 ---
 
@@ -256,8 +257,8 @@ export default function App() {
 
 - **Docker & Container Deployment Guide**: [docs/docker.md](docs/docker.md)
 - **CMS UI Studio Guide**: [apps/cms-ui/README.md](apps/cms-ui/README.md)
-- **Frontend App Guide**: [apps/frontend/README.md](apps/frontend/README.md)
-- **Backend API Guide**: [apps/backend/README.md](apps/backend/README.md)
+- **Arka Core (Frontend App) Guide**: [apps/frontend/README.md](apps/frontend/README.md)
+- **Arka Core (Backend API) Guide**: [apps/backend/README.md](apps/backend/README.md)
 - **Architecture Decision Records (ADRs)**: [docs/adr/README.md](docs/adr/README.md)
   - [ADR-0001: Visual Page Builder Engine (GrapesJS)](docs/adr/0001-grapesjs-visual-builder-engine.md)
   - [ADR-0002: Dual-Builder Architecture (Schema + Canvas)](docs/adr/0002-dual-builder-architecture.md)
@@ -279,4 +280,4 @@ pnpm check-types   # Type-check all apps and packages
 pnpm format        # Format the codebase with Prettier
 pnpm build         # Build all apps and packages
 pnpm test          # Run backend + frontend unit/integration tests
-````
+```

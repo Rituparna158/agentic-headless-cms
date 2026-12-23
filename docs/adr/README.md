@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-This directory documents the significant architectural and technical decisions made for the **Agentic Headless CMS** platform, particularly focusing on the content management studio, visual editing engines, data contracts, and client-side architecture.
+This directory documents the significant architectural and technical decisions made for the **ArkaCMS** platform, particularly focusing on the content management studio, visual editing engines, data contracts, and client-side architecture.
 
 ---
 

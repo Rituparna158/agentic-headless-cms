@@ -1,13 +1,13 @@
-# @mindfiredigital/sdk-node
+# @mindfiredigital/arkacms-node
 
-The official Node.js server-side SDK for **Agentic Headless CMS**, featuring filesystem media streaming, administrative management, and script automation.
+The official Node.js server-side SDK for **ArkaCMS**, featuring filesystem media streaming, administrative management, and script automation.
 
 ## Installation
 
 ```bash
-npm install @mindfiredigital/sdk-node @mindfiredigital/sdk-core
+npm install @mindfiredigital/arkacms-node @mindfiredigital/arkacms-core
 # or
-pnpm add @mindfiredigital/sdk-node @mindfiredigital/sdk-core
+pnpm add @mindfiredigital/arkacms-node @mindfiredigital/arkacms-core
 ```
 
 ## Quickstart
@@ -15,7 +15,7 @@ pnpm add @mindfiredigital/sdk-node @mindfiredigital/sdk-core
 Configure environment variables or pass options to `createNodeClient`:
 
 ```typescript
-import { createNodeClient } from '@mindfiredigital/sdk-node';
+import { createNodeClient } from '@mindfiredigital/arkacms-node';
 
 // Automatically resolves CMS_API_URL and CMS_API_TOKEN from process.env
 const client = createNodeClient();
