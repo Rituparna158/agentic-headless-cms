@@ -9,7 +9,7 @@ import { BackgroundAnimation } from '../components/Homepage/background-animation
 export default function Home(): React.JSX.Element {
   return (
     <Layout
-      title="Agentic Headless CMS"
+      title="ArkaCMS"
       description="Next-Gen Headless CMS Built for Content Teams & Autonomous AI Agents"
     >
       <div style={{ position: 'relative', zIndex: 1, overflow: 'hidden' }}>

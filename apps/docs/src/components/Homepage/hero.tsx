@@ -60,7 +60,7 @@ export function HeroSection() {
             </Link>
 
             <Link
-              to="https://github.com/mindfiredigital/agentic-headless-cms"
+              to="https://github.com/mindfiredigital/ArkaCMS"
               className="btn-secondary"
               style={{
                 padding: '10px 24px',

@@ -4,7 +4,7 @@ Keeping our platform and your data secure is our top priority. We take security 
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability within the Agentic Headless CMS, please do not disclose it publicly.
+If you discover a security vulnerability within ArkaCMS, please do not disclose it publicly.
 
 Instead, please send an email to our security team. We will review all reports and do our best to address the issue as quickly as possible.
 

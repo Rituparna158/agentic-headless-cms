@@ -6,7 +6,7 @@
 
 ## Context
 
-The **Agentic Headless CMS** is fundamentally designed as an API-first content platform operated by both human teams and AI agents. While traditional headless CMS solutions restrict editing to form fields and structured JSON, modern digital marketing and editorial teams require visual WYSIWYG composition (drag-and-drop landing page assembly, responsive multi-column layouts, visual style tweaks, and live preview).
+The **ArkaCMS** is fundamentally designed as an API-first content platform operated by both human teams and AI agents. While traditional headless CMS solutions restrict editing to form fields and structured JSON, modern digital marketing and editorial teams require visual WYSIWYG composition (drag-and-drop landing page assembly, responsive multi-column layouts, visual style tweaks, and live preview).
 
 We needed an interactive page builder engine within `apps/cms-ui` satisfying the following requirements:
 

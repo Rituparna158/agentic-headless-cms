@@ -14,9 +14,9 @@ const options: swaggerJSDoc.Options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'Agentic Headless CMS API',
+      title: 'ArkaCMS API',
       version: '1.0.0',
-      description: 'API documentation for the Agentic Headless CMS',
+      description: 'API documentation for the ArkaCMS',
     },
     servers: [
       {

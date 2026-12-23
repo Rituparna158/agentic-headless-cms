@@ -12,7 +12,7 @@ export function CTASection() {
           <div className={styles.innerContent}>
             <h2 className={styles.title}>
               Ready to Build with{' '}
-              <span className={styles.titleHighlight}>Agentic CMS</span>?
+              <span className={styles.titleHighlight}>ArkaCMS</span>?
             </h2>
 
             <p className={styles.description}>
@@ -36,7 +36,7 @@ export function CTASection() {
               </Link>
 
               <Link
-                to="https://github.com/mindfiredigital/agentic-headless-cms"
+                to="https://github.com/mindfiredigital/ArkaCMS"
                 className="btn-secondary"
                 style={{
                   padding: '10px 24px',

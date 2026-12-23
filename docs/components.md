@@ -1,6 +1,6 @@
 # Component Catalog & Shared UI System
 
-This document catalogs the design system, reusable UI primitives, layout containers, accessible widgets, and visual builder blocks used across the **Agentic Headless CMS** platform.
+This document catalogs the design system, reusable UI primitives, layout containers, accessible widgets, and visual builder blocks used across the **ArkaCMS** platform.
 
 ---
 

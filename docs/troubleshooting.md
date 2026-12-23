@@ -1,6 +1,6 @@
 # Operational Troubleshooting & Runbook
 
-This guide provides diagnostics, root cause explanations, and step-by-step remediation procedures for common development, testing, and deployment issues across the **Agentic Headless CMS** platform.
+This guide provides diagnostics, root cause explanations, and step-by-step remediation procedures for common development, testing, and deployment issues across the **ArkaCMS** platform.
 
 ---
 

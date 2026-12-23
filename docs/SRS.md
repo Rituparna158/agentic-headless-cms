@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-## Agentic Headless CMS
+## ArkaCMS
 
 |                      |                                            |
 | -------------------- | ------------------------------------------ |
@@ -34,7 +34,7 @@
 
 ### 1.1 Purpose
 
-This document specifies the requirements for an **Agentic Headless CMS** — an API-first, framework-agnostic content management system designed from the ground up to be operated by both humans and AI agents. It defines the functional and non-functional requirements, interfaces, data model, and constraints needed to design, build, and validate the system.
+This document specifies the requirements for **ArkaCMS** — an API-first, framework-agnostic content management system designed from the ground up to be operated by both humans and AI agents. It defines the functional and non-functional requirements, interfaces, data model, and constraints needed to design, build, and validate the system.
 
 The intended audience is the product, engineering, QA, and security teams building the platform, plus prospective integration partners.
 

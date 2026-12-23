@@ -87,7 +87,7 @@ jobs:
           images: ghcr.io/${{ steps.repo_owner.outputs.OWNER }}/agentic-headless-cms/cms-ui
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=Agentic Headless CMS UI
+            org.opencontainers.image.description=ArkaCMS UI
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}}
