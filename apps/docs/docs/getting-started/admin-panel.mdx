@@ -7,11 +7,11 @@ sidebar_position: 3
 
 # Admin Panel
 
-The **Admin Panel** is the visual control center of Agentic Headless CMS. Built with **Next.js 15 (App Router)**, it gives content creators an intuitive workspace to author entries, while providing administrators with complete governance over schemas, roles, and security.
+**Admin Panel** is the admin web app of ArkaCMS, built with **Next.js 16 (App Router)**. Content creators use it to write entries, and administrators use it to manage schemas, roles, and security.
 
 ---
 
-## Accessing the Admin Panel
+## Accessing Admin Panel
 
 Once your local servers or Docker containers are running, navigate to:
 
@@ -21,8 +21,8 @@ http://localhost:3001/login
 
 Sign in with the default administrator credentials:
 
-- **Email**: `admin@mindfire.com`
-- **Password**: `Admin@123456`
+- **Email**: the `SEED_ADMIN_EMAIL` value
+- **Password**: the `SEED_ADMIN_PASSWORD` value
 
 :::tip Secure Your Account
 Navigate to **Settings** &rarr; **Security** to configure Two-Factor Authentication (MFA) via TOTP.
@@ -52,21 +52,21 @@ Unified asset management for images, documents, and videos.
 - Responsive preview drawer with file metadata and CDN/API URLs ready to copy.
 
 ### 4. Workflows (`/workflows`)
-Enterprise editorial pipelines and multi-stage approval governance.
+Editorial review and approval stages for content.
 - Design custom stage progressions (Draft &rarr; Review &rarr; Approved) per schema.
 - Enforce the four-eyes rule so authors cannot self-approve their own content.
 - Concurrency conflict resolution with optimistic locking.
 - Track stage transitions, reviewer notes, and decision history in the audit drawer.
 
 ### 5. Audit Log (`/audit-log`)
-Operational transparency and compliance out of the box.
-- Real-time immutable activity stream capturing every `CREATE`, `UPDATE`, `DELETE`, and `PUBLISH` event.
+A record of the changes made in the CMS.
+- Real-time activity stream capturing every `CREATE`, `UPDATE`, `DELETE`, and `PUBLISH` event.
 - Filter by actor, resource type, or date range, with a sliding drawer showing before/after change snapshots.
 
 ### 6. Roles & Access Control (`/roles-access`)
-Enterprise-grade permission governance.
+Roles, permissions, and team members.
 - Configure granular role permissions (`Super Admin`, `Admin`, `Editor`, `Viewer`) down to specific content operations.
-- Send email invitations to onboard new team members seamlessly.
+- Send email invitations to add new team members.
 
 ---
 

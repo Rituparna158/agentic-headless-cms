@@ -1,6 +1,6 @@
 # How to Contribute
 
-We are thrilled that you are interested in contributing to Agentic Headless CMS\! Your contributions are invaluable in making this project better for everyone. This guide will walk you through the entire process, from setting up your environment to submitting a high-quality pull request.
+We are thrilled that you are interested in contributing to ArkaCMS\! Your contributions are invaluable in making this project better for everyone. This guide will walk you through the entire process, from setting up your environment to submitting a high-quality pull request.
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ We are committed to fostering a welcoming and inclusive community. Before contri
 
 ## Finding Something to Work On
 
-1.  **Explore the Issues:** Head over to our [issue tracker](https://github.com/mindfiredigital/agentic-headless-cms/issues). This is the best place to find tasks.
+1.  **Explore the Issues:** Head over to our [issue tracker](https://github.com/mindfiredigital/ArkaCMS/issues). This is the best place to find tasks.
 2.  **Good First Issues:** Look for issues tagged with `good first issue` or `help wanted`. These are specifically prepared for new contributors.
 3.  **Propose a New Feature:** If you have an idea for a new component or feature, please **open an issue first**. This allows us to discuss the feature and make sure it aligns with the project's goals before you start working on it.
 
@@ -38,11 +38,11 @@ We are committed to fostering a welcoming and inclusive community. Before contri
 First, get the project running on your local machine.
 
 - **Check prerequisites:** Node.js >= 20.9.0, pnpm, and **Redis >= 5.0.0** (required by the backend's BullMQ job queue — older versions lack the Redis Streams support BullMQ depends on, and will crash the backend on startup). Use the `redis` service in the root `docker-compose.yml` (`redis:7-alpine`) if you don't already have a compatible local instance — on Windows, Docker Desktop, WSL2, or Memurai are the recommended ways to run a modern Redis.
-- **Fork the repository:** Click the "Fork" button at the top-right of the [Agentic Headless CMS repository](https://github.com/mindfiredigital/agentic-headless-cms).
+- **Fork the repository:** Click the "Fork" button at the top-right of the [ArkaCMS repository](https://github.com/mindfiredigital/ArkaCMS).
 - **Clone your forked repository:**
   ```bash
-  git clone https://github.com/mindfiredigital/agentic-headless-cms
-  cd agentic-headless-cms
+  git clone https://github.com/mindfiredigital/ArkaCMS
+  cd ArkaCMS
   ```
 - **Install dependencies:** This project uses `pnpm` as its package manager.
   ```bash
@@ -160,4 +160,4 @@ PRs that modify multiple components, bundle multiple fixes, or include unrelated
 
 ## Licensing
 
-By contributing to Agentic Headless CMS, you agree that your contributions will be licensed under the project's MIT License.
+By contributing to ArkaCMS, you agree that your contributions will be licensed under the project's MIT License.

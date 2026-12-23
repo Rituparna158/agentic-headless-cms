@@ -1,4 +1,4 @@
-# Code of Conduct - Agentic Headless CMS
+# Code of Conduct - ArkaCMS
 
 ## Our Pledge
 

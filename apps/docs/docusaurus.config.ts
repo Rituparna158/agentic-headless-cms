@@ -3,7 +3,7 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'Agentic Headless CMS',
+  title: 'ArkaCMS',
   tagline:
     'Enterprise-grade, API-first Headless CMS built for modern web architectures and autonomous AI agents.',
   favicon: 'img/logo.png',
@@ -58,15 +58,15 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Agentic CMS',
+      title: 'ArkaCMS',
       logo: {
-        alt: 'Agentic CMS Logo',
+        alt: 'ArkaCMS Logo',
         src: 'img/logo.png',
       },
       items: [
         {
           to: '/',
-          label: 'CMS Core',
+          label: 'Arka Core',
           position: 'left',
           exact: true,
         },
@@ -81,7 +81,7 @@ const config: Config = {
           position: 'left',
           items: [
             {
-              label: 'CMS Core Documentation',
+              label: 'Arka Core Documentation',
               to: '/docs/getting-started/introduction',
             },
             {
@@ -91,7 +91,7 @@ const config: Config = {
           ],
         },
         {
-          href: 'https://github.com/mindfiredigital/agentic-headless-cms',
+          href: 'https://github.com/mindfiredigital/ArkaCMS',
           position: 'right',
           className: 'header--github-link',
         },

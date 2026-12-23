@@ -5,7 +5,7 @@ description: Automated real-time HTTP notifications and delivery tracking for co
 sidebar_position: 10
 ---
 
-**Webhooks** send automated HTTP `POST` notifications to external services whenever events occur in Headless CMS. They are commonly used to trigger static site rebuilds, cache revalidations, and Slack or Discord alerts.
+**Webhooks** send automated HTTP `POST` notifications to external services whenever events occur in ArkaCMS. They are commonly used to trigger static site rebuilds, cache revalidations, and Slack or Discord alerts.
 
 ---
 
@@ -21,7 +21,7 @@ sidebar_position: 10
 
 ## Security & Signatures
 
-Every webhook is assigned a unique secret key. Headless CMS signs every outbound HTTP request using HMAC-SHA256:
+Every webhook is assigned a unique secret key. ArkaCMS signs every outbound HTTP request using HMAC-SHA256:
 
 - **`x-agentic-signature`**: The computed HMAC-SHA256 hex digest of the raw JSON request body.
 - **`x-agentic-event`**: The specific event identifier triggering the delivery.

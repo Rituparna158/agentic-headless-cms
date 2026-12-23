@@ -4,7 +4,7 @@ description: Visual content modeling engine powered by PostgreSQL JSONB and dyna
 sidebar_position: 1
 ---
 
-The **Schema Builder** (Content Types Builder) is the visual data modeling engine of the Agentic Headless CMS. Located at `/content-types` in the admin dashboard, it allows content architects and developers to design rich content models dynamically without writing database migrations or running SQL DDL alterations.
+The **Schema Builder** (Content Types Builder) is the visual data modeling engine of ArkaCMS. Located at `/content-types` the admin dashboard, it allows content architects and developers to design rich content models dynamically without writing database migrations or running SQL DDL alterations.
 
 ---
 
@@ -12,7 +12,7 @@ The **Schema Builder** (Content Types Builder) is the visual data modeling engin
 
 In traditional monolithic CMS architectures, adding, modifying, or deleting fields requires executing SQL `ALTER TABLE` statements. In high-traffic production databases, DDL locks can cause performance degradation or downtime.
 
-Agentic Headless CMS resolves this using a **hybrid relational + JSONB** storage pattern:
+ArkaCMS resolves this using a **hybrid relational + JSONB** storage pattern:
 
 - **Relational Schema Registry:** The structural definitions (names, slugs, field types, validation rules) are stored in the PostgreSQL `schemas` table.
 - **Dynamic JSONB Content Payloads:** Every content entry stores its actual field values inside a PostgreSQL `data (jsonb)` column.

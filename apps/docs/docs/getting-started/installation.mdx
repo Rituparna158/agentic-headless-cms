@@ -1,16 +1,16 @@
 ---
 id: installation
 title: Installation
-description: Install and run Agentic Headless CMS via local monorepo or pre-built Docker containers
+description: Install and run ArkaCMS via local monorepo or Docker containers built from source
 sidebar_position: 2
 ---
 
 # Installation
 
-**Agentic Headless CMS** can be installed and run using two primary methods depending on your workflow:
+**ArkaCMS** can be installed and run using two primary methods depending on your workflow:
 
 - **[Method 1: Local Monorepo Setup](#method-1-local-monorepo-setup)**: Best for developers who want full access to the source code, custom schema extensions, and client SDK packages.
-- **[Method 2: Docker Deployment](#method-2-self-hosted-docker-deployment)**: Best for quick evaluation, staging, or production deployments with zero local Node.js or database setup required.
+- **[Method 2: Docker Deployment](#method-2-self-hosted-docker-deployment)**: Best for quick evaluation, staging, or production deployments. You need Docker and a `.env` file, but not Node.js or a local database.
 
 ---
 
@@ -23,26 +23,26 @@ Before starting, ensure your environment meets the minimum requirements:
 | **Node.js** | `v20.9.0` | `v22.x LTS` | Required only for local monorepo development |
 | **pnpm** | `v9.0.0` | `v9.15.x` | Monorepo package manager (`npm i -g pnpm`) |
 | **Docker & Compose** | `v24.0+` | Latest | Runs PostgreSQL and Redis containers |
-| **PostgreSQL** | `v15.0+` | `v16.x` | Primary relational database |
-| **Redis** | `v7.0+` | `v7.2+` | Cache layer and BullMQ queues |
+| **PostgreSQL** | `v16.0+` | `v16.x` | Primary relational database |
+| **Redis** | `v5.0+` | `v7.x` | Cache layer and BullMQ queues |
 
 ---
 
 ## Method 1: Local Monorepo Setup
 
-This method installs the complete Turborepo workspace, allowing you to develop backend endpoints, customize the admin dashboard, and test client SDKs simultaneously.
+This method installs the complete Turborepo workspace, allowing you to develop backend endpoints, customize the Arka Core admin dashboard, and test client SDKs simultaneously.
 
 ### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/mindfiredigital/agentic-headless-cms.git
-cd agentic-headless-cms
+git clone https://github.com/mindfiredigital/ArkaCMS
+cd ArkaCMS
 pnpm install
 ```
 
 ### 2. Start PostgreSQL & Redis via Docker
 
-Launch local database and distributed cache instances in detached mode:
+Start PostgreSQL and Redis in the background:
 
 ```bash
 docker compose up -d postgres redis
@@ -53,11 +53,12 @@ docker compose up -d postgres redis
 
 ### 3. Configure Environment & Initialize Database
 
-Copy the example environment files for the backend API and admin dashboard:
+Copy the example environment files. The backend, worker, and seed scripts read the root `.env`, and migrations read `packages/shared-db/.env`, so keep `DATABASE_URL` the same in both:
 
 ```bash
 # Copy backend environment defaults
-cp apps/backend/.env.example apps/backend/.env
+cp .env.example .env
+cp .env.example packages/shared-db/.env
 
 # Copy frontend environment defaults
 cp apps/frontend/.env.example apps/frontend/.env.local
@@ -82,8 +83,8 @@ pnpm dev
 ```
 
 All services are now live:
-- **Admin Dashboard**: [http://localhost:3001](http://localhost:3001)
-- **Backend API**: [http://localhost:3000](http://localhost:3000)
+- **Arka Core (Admin Dashboard)**: [http://localhost:3001](http://localhost:3001)
+- **Arka Core (Backend API)**: [http://localhost:3000](http://localhost:3000)
 - **Documentation Portal**: [http://localhost:3002](http://localhost:3002)
 
 ---
@@ -95,8 +96,8 @@ This method runs the complete platform using Docker Compose, building all applic
 ### Step 1: Clone and Set Up Environment
 
 ```bash
-git clone https://github.com/mindfiredigital/agentic-headless-cms.git
-cd agentic-headless-cms
+git clone https://github.com/mindfiredigital/ArkaCMS.git
+cd ArkaCMS
 cp .env.example .env
 ```
 
@@ -117,8 +118,8 @@ Build and launch all services with Docker Compose:
 docker compose up -d --build
 ```
 
-- **Admin Dashboard**: [http://localhost:3001](http://localhost:3001)
-- **Headless API**: [http://localhost:3000/api/v1](http://localhost:3000/api/v1)
+- **Arka Core (Admin Dashboard)**: [http://localhost:3001](http://localhost:3001)
+- **Arka Core (Backend API)**: [http://localhost:3000/api/v1](http://localhost:3000/api/v1)
 - **Interactive Swagger Docs**: [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
 - **GraphQL Playground**: [http://localhost:3000/graphql](http://localhost:3000/graphql)
 
@@ -134,18 +135,3 @@ git pull origin main
 docker compose up -d --build
 ```
 
----
-
-## Verification & First Login
-
-Once running, verify your installation:
-
-### 1. Check API Health
-Send a health probe to confirm the backend and database connection:
-
-```bash
-curl http://localhost:3000/api/v1/health
-```
-
-### 2. Sign In to Admin Dashboard
-Open **[http://localhost:3001/login](http://localhost:3001/login)** in your browser and sign in.

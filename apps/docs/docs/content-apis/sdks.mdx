@@ -1,7 +1,7 @@
 ---
 title: Client SDKs
 sidebar_label: Client SDKs
-description: Official TypeScript and JavaScript client libraries for consuming Agentic CMS content.
+description: Official TypeScript and JavaScript client libraries for consuming ArkaCMS content.
 sidebar_position: 1
 ---
 
@@ -16,11 +16,11 @@ The official `@mindfiredigital` SDKs provide typed, production-ready interfaces 
 
 | Package                            | Target Environment            | Key Features                                                               | Installation                                                                       |
 | :--------------------------------- | :---------------------------- | :------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
-| **`@mindfiredigital/sdk-core`**    | Universal (Browser & Node.js) | Base HTTP transport, exponential backoff retries, typed content queries    | `npm i @mindfiredigital/sdk-core`                                                  |
-| **`@mindfiredigital/sdk-nextjs`**  | Next.js App Router            | React Server Components, server actions, on-demand tag revalidation        | `npm i @mindfiredigital/sdk-nextjs @mindfiredigital/sdk-core`                      |
-| **`@mindfiredigital/sdk-react`**   | React SPAs (Vite, CRA)        | `<CmsProvider>`, `useContentList`, `useContentEntry`, TanStack Query cache | `npm i @mindfiredigital/sdk-react @mindfiredigital/sdk-core @tanstack/react-query` |
-| **`@mindfiredigital/sdk-node`**    | Node.js Server & Scripts      | Filesystem read-stream media uploads, admin automation                     | `npm i @mindfiredigital/sdk-node @mindfiredigital/sdk-core`                        |
-| **`@mindfiredigital/sdk-codegen`** | CLI / Build Tool              | Scans live schemas and outputs static TypeScript interfaces                | `npm i -D @mindfiredigital/sdk-codegen`                                            |
+| **`@mindfiredigital/arkacms-core`**    | Universal (Browser & Node.js) | Base HTTP transport, exponential backoff retries, typed content queries    | `npm i @mindfiredigital/arkacms-core`                                                  |
+| **`@mindfiredigital/arkacms-nextjs`**  | Next.js App Router            | React Server Components, server actions, on-demand tag revalidation        | `npm i @mindfiredigital/arkacms-nextjs @mindfiredigital/arkacms-core`                      |
+| **`@mindfiredigital/arkacms-react`**   | React SPAs (Vite, CRA)        | `<CmsProvider>`, `useContentList`, `useContentEntry`, TanStack Query cache | `npm i @mindfiredigital/arkacms-react @mindfiredigital/arkacms-core @tanstack/react-query` |
+| **`@mindfiredigital/arkacms-node`**    | Node.js Server & Scripts      | Filesystem read-stream media uploads, admin automation                     | `npm i @mindfiredigital/arkacms-node @mindfiredigital/arkacms-core`                        |
+| **`@mindfiredigital/arkacms-codegen`** | CLI / Build Tool              | Scans live schemas and outputs static TypeScript interfaces                | `npm i -D @mindfiredigital/arkacms-codegen`                                            |
 
 ---
 
@@ -43,7 +43,7 @@ All client SDKs read connection settings from standard environment variables:
 Fetch content directly inside React Server Components (`app/page.tsx`) with zero client bundle overhead:
 
 ```tsx
-import { getContentList } from '@mindfiredigital/sdk-nextjs';
+import { getContentList } from '@mindfiredigital/arkacms-nextjs';
 
 export default async function BlogPage() {
   const { data: articles } = await getContentList('articles', {
@@ -72,7 +72,7 @@ Wrap your application in `<CmsProvider>` and use TanStack Query hooks:
 
 ```tsx
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { CmsProvider, useContentList } from '@mindfiredigital/sdk-react';
+import { CmsProvider, useContentList } from '@mindfiredigital/arkacms-react';
 
 const queryClient = new QueryClient();
 
@@ -110,7 +110,7 @@ Use server-side streams for media uploads and background scripts:
 
 ```typescript
 import { createReadStream } from 'node:fs';
-import { createNodeClient } from '@mindfiredigital/sdk-node';
+import { createNodeClient } from '@mindfiredigital/arkacms-node';
 
 const client = createNodeClient({
   baseUrl: 'http://localhost:3000/api/v1',
@@ -131,7 +131,7 @@ console.log('Uploaded asset ID:', asset.id);
 Universal isomorphic client for plain JavaScript or TypeScript projects:
 
 ```typescript
-import { createClient } from '@mindfiredigital/sdk-core';
+import { createClient } from '@mindfiredigital/arkacms-core';
 
 const client = createClient({
   baseUrl: 'http://localhost:3000/api/v1',
@@ -151,13 +151,13 @@ const { data: articles } = await client.content.find('articles', {
 Generate TypeScript interfaces matching your live schemas (`--url` accepts either root host URL or `/api/v1`):
 
 ```bash
-npx @mindfiredigital/sdk-codegen --url http://localhost:3000 --output ./types/cms.ts
+npx @mindfiredigital/arkacms-codegen --url http://localhost:3000 --output ./types/cms.ts
 ```
 
 Pass the generated `CmsContentMap` type to `createClient<CmsContentMap>()` or `getCmsClient<CmsContentMap>()`:
 
 ```typescript
-import { getCmsClient } from '@mindfiredigital/sdk-nextjs';
+import { getCmsClient } from '@mindfiredigital/arkacms-nextjs';
 import type { CmsContentMap } from './types/cms';
 
 const client = getCmsClient<CmsContentMap>();
@@ -190,7 +190,7 @@ Rich-text fields return serialized **Lexical JSON** strings:
 }
 ```
 
-Use `toPlainText` (exported from `@mindfiredigital/sdk-core`, `@mindfiredigital/sdk-nextjs`, and `@mindfiredigital/sdk-react`) to extract plain text for previews and SEO descriptions, or parse the JSON and render nodes with `@lexical/react`.
+Use `toPlainText` (exported from `@mindfiredigital/arkacms-core`, `@mindfiredigital/arkacms-nextjs`, and `@mindfiredigital/arkacms-react`) to extract plain text for previews and SEO descriptions, or parse the JSON and render nodes with `@lexical/react`.
 
 ---
 

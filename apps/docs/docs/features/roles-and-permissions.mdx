@@ -5,7 +5,7 @@ description: Configure role-based access control (RBAC), custom roles, and fine-
 sidebar_position: 6
 ---
 
-Role-Based Access Control (**RBAC**) allows administrators to define exactly what actions team members and automated systems can perform across your CMS workspace. Located at **Roles & Access** (`/roles-access`) in the admin dashboard, you can assign preconfigured roles or create custom roles with field-level permissions.
+Role-Based Access Control (**RBAC**) allows administrators to define exactly what actions team members and automated systems can perform across your CMS workspace. Located at **Roles & Access** (`/roles-access`) in Arka Core, you can assign preconfigured roles or create custom roles with field-level permissions.
 
 ---
 
@@ -24,7 +24,7 @@ Every workspace includes default system roles suited for common team workflows:
 
 ## Granular Permission Model
 
-Permissions in Agentic CMS are evaluated against an `[action]:[resource]` structure with an optional `schemaId` target:
+Permissions in ArkaCMS are evaluated against an `[action]:[resource]` structure with an optional `schemaId` target:
 
 - **Actions:** `read`, `create`, `update`, `delete`, `publish`, `manage`, or `*` (wildcard).
 - **Target Schema:** A permission can apply globally across all content types (`schemaId: null`) or be restricted to a specific schema (e.g., only the `blog_posts` collection).

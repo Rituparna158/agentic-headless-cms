@@ -14,27 +14,27 @@ if (fs.existsSync('.changeset')) {
 
 // 2. Official Public SDK Package Mapping (exclusive to @mindfiredigital SDKs)
 const SDK_PACKAGE_MAP = {
-  'sdk-codegen': '@mindfiredigital/sdk-codegen',
-  'sdk-core': '@mindfiredigital/sdk-core',
-  'sdk-nextjs': '@mindfiredigital/sdk-nextjs',
-  'sdk-node': '@mindfiredigital/sdk-node',
-  'sdk-react': '@mindfiredigital/sdk-react',
+  'sdk-codegen': '@mindfiredigital/arkacms-codegen',
+  'sdk-core': '@mindfiredigital/arkacms-core',
+  'sdk-nextjs': '@mindfiredigital/arkacms-nextjs',
+  'sdk-node': '@mindfiredigital/arkacms-node',
+  'sdk-react': '@mindfiredigital/arkacms-react',
 
   // Common aliases used in commit scopes
-  codegen: '@mindfiredigital/sdk-codegen',
-  core: '@mindfiredigital/sdk-core',
-  nextjs: '@mindfiredigital/sdk-nextjs',
-  next: '@mindfiredigital/sdk-nextjs',
-  node: '@mindfiredigital/sdk-node',
-  react: '@mindfiredigital/sdk-react',
+  codegen: '@mindfiredigital/arkacms-codegen',
+  core: '@mindfiredigital/arkacms-core',
+  nextjs: '@mindfiredigital/arkacms-nextjs',
+  next: '@mindfiredigital/arkacms-nextjs',
+  node: '@mindfiredigital/arkacms-node',
+  react: '@mindfiredigital/arkacms-react',
 };
 
 const ALL_PUBLIC_SDKS = [
-  '@mindfiredigital/sdk-core',
-  '@mindfiredigital/sdk-node',
-  '@mindfiredigital/sdk-react',
-  '@mindfiredigital/sdk-nextjs',
-  '@mindfiredigital/sdk-codegen',
+  '@mindfiredigital/arkacms-core',
+  '@mindfiredigital/arkacms-node',
+  '@mindfiredigital/arkacms-react',
+  '@mindfiredigital/arkacms-nextjs',
+  '@mindfiredigital/arkacms-codegen',
 ];
 
 // 3. Read latest commit message (Subject + Body)
