@@ -19,6 +19,7 @@ import {
 import { AccessRepository, authRepository } from '@repo/repository';
 import {
   BadRequestError,
+  ConflictError,
   InternalServerError,
   ApiError,
   UnauthorizedError,
@@ -32,6 +33,8 @@ import { SERVICE_ERRORS } from '../../utils/error-constants.js';
 import { formatPaginatedResponse } from '../../utils/pagination.util.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+// The seeded admin role is not flagged isSystem, so it is matched by name too
+const PROTECTED_ROLE_NAMES = ['admin', 'super_admin'];
 export class AccessService {
   constructor(
     private readonly repository: AccessRepository = new AccessRepository(),
@@ -123,6 +126,28 @@ export class AccessService {
     try {
       logger.info({ id }, 'AccessService: deleteRole start');
       const beforeState = await this.repository.getRoleById(id);
+      if (!beforeState) {
+        throw new NotFoundError(ERROR_MESSAGES.ACCESS.ROLE_NOT_FOUND);
+      }
+      if (
+        beforeState.isSystem ||
+        PROTECTED_ROLE_NAMES.includes(beforeState.name.toLowerCase())
+      ) {
+        logger.warn({ id }, 'AccessService: deleteRole blocked, built-in role');
+        throw new BadRequestError(
+          ERROR_MESSAGES.ACCESS.CANNOT_DELETE_SYSTEM_ROLE,
+        );
+      }
+      const assignedUsers = await this.repository.countUsersWithRole(id);
+      if (assignedUsers > 0) {
+        logger.warn(
+          { id, assignedUsers },
+          'AccessService: deleteRole blocked, role still assigned',
+        );
+        throw new ConflictError(ERROR_MESSAGES.ACCESS.ROLE_IN_USE, {
+          assignedUsers,
+        });
+      }
       const result = await this.repository.deleteRole(id);
       logger.debug(
         { id },
@@ -142,6 +167,11 @@ export class AccessService {
       return result;
     } catch (error) {
       logger.error({ err: error }, 'AccessService Error in deleteRole:');
+      if (
+        error instanceof Error &&
+        (error.name === 'ApiError' || 'statusCode' in error)
+      )
+        throw error;
       throw new ApiError(500, SERVICE_ERRORS.DELETE_ROLE_FAILED);
     }
   }

@@ -228,6 +228,24 @@ export class AccessRepository {
       throw new ApiError(500, REPO_ERRORS.DELETE_ROLE_FAILED);
     }
   }
+  /** Number of user assignments that still point at the role. */
+  async countUsersWithRole(roleId: string): Promise<number> {
+    try {
+      const [row] = await withTransaction(this.db, async (tx) => {
+        return await tx
+          .select({ count: sql<number>`cast(count(*) as integer)` })
+          .from(userRoles)
+          .where(eq(userRoles.roleId, roleId));
+      });
+      return row?.count ?? 0;
+    } catch (error) {
+      logger.error(
+        { err: error },
+        'AccessRepository Error in countUsersWithRole:',
+      );
+      throw new ApiError(500, REPO_ERRORS.DB_FETCH_FAILED);
+    }
+  }
   async listUsers(options: BaseQueryOptions = {}, appId: string) {
     try {
       logger.info({ appId }, 'AccessRepository: listing users');

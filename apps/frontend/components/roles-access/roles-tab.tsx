@@ -2,20 +2,38 @@
 
 import type { PermissionRecord, RoleRecord, SchemaRecord } from '@repo/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronDown, Plus, Shield, Sparkles } from 'lucide-react';
+import { ChevronDown, Plus, Shield, Sparkles, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   Badge,
   Button,
   Input,
   Checkbox,
+  Modal,
   Textarea,
   DataTable,
 } from '@repo/shared-ui';
-import { createRole, listRoles, updateRole } from '@/lib/api/access';
+import {
+  createRole,
+  deleteRole,
+  listRoles,
+  updateRole,
+} from '@/lib/api/access';
 import { listSchemas } from '@/lib/api/schemas';
 import { cn } from '@/lib/utils';
+
+const PROTECTED_ROLE_NAMES = ['admin', 'super_admin'];
+
+/** Built-in roles cannot be deleted; the backend enforces the same rule. */
+function isProtectedRole(role: Partial<RoleRecord> | undefined): boolean {
+  if (!role) return false;
+  return (
+    Boolean(role.isSystem) ||
+    PROTECTED_ROLE_NAMES.includes((role.name ?? '').toLowerCase())
+  );
+}
 
 function isEmptyCondition(condition: PermissionRecord['condition']): boolean {
   return !condition || Object.keys(condition).length === 0;
@@ -89,6 +107,25 @@ export function RolesTab() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['access', 'roles'] });
+    },
+  });
+
+  const [roleToDelete, setRoleToDelete] = useState<RoleRecord | null>(null);
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => deleteRole(id),
+    onSuccess: () => {
+      toast.success('Role deleted');
+      setRoleToDelete(null);
+      setEditingRole(null);
+      // null lets the effect above pick the default role again
+      setSelectedRoleId(null);
+      queryClient.invalidateQueries({ queryKey: ['access', 'roles'] });
+    },
+    onError: (error: unknown) => {
+      toast.error(
+        error instanceof Error ? error.message : 'Failed to delete role',
+      );
     },
   });
 
@@ -208,7 +245,31 @@ export function RolesTab() {
         onTogglePermission={togglePermission}
         onClearWildcard={handleClearWildcard}
         hasPermission={hasPermission}
+        onDelete={() => {
+          const saved = roles.find((r) => r.id === selectedRoleId);
+          if (saved) setRoleToDelete(saved);
+        }}
       />
+      <Modal
+        isOpen={!!roleToDelete}
+        onClose={() => setRoleToDelete(null)}
+        title="Delete Role"
+        showFooter={true}
+        confirmText={deleteMutation.isPending ? 'Deleting...' : 'Delete'}
+        cancelText="Cancel"
+        onConfirm={() => roleToDelete && deleteMutation.mutate(roleToDelete.id)}
+        onCancel={() => setRoleToDelete(null)}
+        colorScheme="destructive"
+      >
+        <p className="text-sm text-muted-foreground pt-2">
+          Are you sure you want to permanently delete the role{' '}
+          <span className="font-semibold text-foreground">
+            {roleToDelete?.name}
+          </span>
+          ? This action cannot be undone. Roles that are still assigned to users
+          cannot be deleted.
+        </p>
+      </Modal>
     </div>
   );
 }
@@ -257,9 +318,7 @@ function RoleList({
         </button>
         {roles.map((role) => {
           const isSelected = selectedRoleId === role.id;
-          const isSystem =
-            role.isSystem ||
-            ['admin', 'super_admin'].includes(role.name.toLowerCase());
+          const isSystem = isProtectedRole(role);
           return (
             <button
               key={role.id}
@@ -327,6 +386,7 @@ function RoleDetails({
   onTogglePermission,
   onClearWildcard,
   hasPermission,
+  onDelete,
 }: {
   activeRole: Partial<RoleRecord> | undefined;
   schemas: SchemaRecord[];
@@ -344,6 +404,7 @@ function RoleDetails({
     schemaId: string,
     action: PermissionRecord['action'],
   ) => boolean;
+  onDelete: () => void;
 }) {
   const [conditionText, setConditionText] = useState(() =>
     getInitialCondition(activeRole),
@@ -432,7 +493,20 @@ function RoleDetails({
               : 'Modify authorization scope and content permissions for this role.'}
           </p>
         </div>
-        <div className="flex sm:self-center shrink-0">
+        <div className="flex sm:self-center shrink-0 gap-2">
+          {selectedRoleId !== 'new' && !isProtectedRole(activeRole) ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onDelete}
+              disabled={isSaving}
+              className="w-full sm:w-auto text-destructive hover:text-destructive"
+            >
+              <Trash2 className="size-4 mr-1.5" />
+              Delete
+            </Button>
+          ) : null}
           <Button
             onClick={onSave}
             disabled={isSaving || !activeRole.name || Boolean(jsonError)}

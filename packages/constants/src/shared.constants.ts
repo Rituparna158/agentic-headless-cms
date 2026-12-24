@@ -20,6 +20,9 @@ export const ERROR_MESSAGES = {
     USER_NOT_FOUND: 'User not found',
     CANNOT_DELETE_SELF: 'You cannot delete your own account',
     CANNOT_DELETE_LAST_ADMIN: 'Cannot delete the last active administrator',
+    CANNOT_DELETE_SYSTEM_ROLE: 'Built-in roles cannot be deleted',
+    ROLE_IN_USE:
+      'This role is still assigned to users. Give them a different role before deleting it.',
   },
   CONTENT: {
     ENTRY_NOT_FOUND: 'Entry not found',

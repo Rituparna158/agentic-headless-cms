@@ -10,18 +10,28 @@ import {
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RolesTab } from '@/components/roles-access/roles-tab';
-const { mockListRoles, mockCreateRole, mockUpdateRole, mockListSchemas } =
-  vi.hoisted(() => ({
-    mockListRoles: vi.fn(),
-    mockCreateRole: vi.fn(),
-    mockUpdateRole: vi.fn(),
-    mockListSchemas: vi.fn(),
-  }));
+const {
+  mockListRoles,
+  mockCreateRole,
+  mockUpdateRole,
+  mockDeleteRole,
+  mockListSchemas,
+  mockToast,
+} = vi.hoisted(() => ({
+  mockListRoles: vi.fn(),
+  mockCreateRole: vi.fn(),
+  mockUpdateRole: vi.fn(),
+  mockDeleteRole: vi.fn(),
+  mockListSchemas: vi.fn(),
+  mockToast: { success: vi.fn(), error: vi.fn() },
+}));
 vi.mock('@/lib/api/access', () => ({
   listRoles: mockListRoles,
   createRole: mockCreateRole,
   updateRole: mockUpdateRole,
+  deleteRole: mockDeleteRole,
 }));
+vi.mock('sonner', () => ({ toast: mockToast }));
 vi.mock('@/lib/api/schemas', () => ({
   listSchemas: mockListSchemas,
 }));
@@ -348,5 +358,96 @@ describe('RolesTab', () => {
         }),
       ),
     );
+  });
+
+  describe('deleting a role', () => {
+    const adminRole: RoleRecord = {
+      ...editorRole,
+      id: 'role-admin',
+      name: 'admin',
+    };
+    const systemRole: RoleRecord = {
+      ...editorRole,
+      id: 'role-system',
+      name: 'Reviewer',
+      isSystem: true,
+    };
+
+    it('deletes a custom role after confirming', async () => {
+      mockDeleteRole.mockResolvedValue(undefined);
+      const user = userEvent.setup();
+      renderTab();
+      await screen.findByText('Role: Editor');
+
+      await user.click(screen.getByRole('button', { name: 'Delete' }));
+      const dialog = await screen.findByRole('dialog');
+      expect(within(dialog).getByText('Editor')).toBeInTheDocument();
+      expect(mockDeleteRole).not.toHaveBeenCalled();
+
+      await user.click(within(dialog).getByRole('button', { name: 'Delete' }));
+      await waitFor(() =>
+        expect(mockDeleteRole).toHaveBeenCalledWith('role-1'),
+      );
+      await waitFor(() =>
+        expect(mockToast.success).toHaveBeenCalledWith('Role deleted'),
+      );
+    });
+
+    it('does not delete when the dialog is cancelled', async () => {
+      const user = userEvent.setup();
+      renderTab();
+      await screen.findByText('Role: Editor');
+
+      await user.click(screen.getByRole('button', { name: 'Delete' }));
+      const dialog = await screen.findByRole('dialog');
+      await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+
+      await waitFor(() =>
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+      );
+      expect(mockDeleteRole).not.toHaveBeenCalled();
+    });
+
+    it('shows the backend message when the delete is refused', async () => {
+      mockDeleteRole.mockRejectedValue(
+        new Error('This role is still assigned to users.'),
+      );
+      const user = userEvent.setup();
+      renderTab();
+      await screen.findByText('Role: Editor');
+
+      await user.click(screen.getByRole('button', { name: 'Delete' }));
+      const dialog = await screen.findByRole('dialog');
+      await user.click(within(dialog).getByRole('button', { name: 'Delete' }));
+
+      await waitFor(() =>
+        expect(mockToast.error).toHaveBeenCalledWith(
+          'This role is still assigned to users.',
+        ),
+      );
+    });
+
+    it.each([
+      ['the admin role', adminRole],
+      ['a role flagged as system', systemRole],
+    ])('hides the delete button for %s', async (_label, role) => {
+      mockListRoles.mockResolvedValue({ data: [role], meta: { total: 1 } });
+      renderTab();
+      await screen.findByText(`Role: ${role.name}`);
+      expect(
+        screen.queryByRole('button', { name: 'Delete' }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('hides the delete button while creating a new role', async () => {
+      const user = userEvent.setup();
+      renderTab();
+      await screen.findByText('Role: Editor');
+      await user.click(screen.getByRole('button', { name: 'Create new role' }));
+      expect(await screen.findByText('New Role')).toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Delete' }),
+      ).not.toBeInTheDocument();
+    });
   });
 });

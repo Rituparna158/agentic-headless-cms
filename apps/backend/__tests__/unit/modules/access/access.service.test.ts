@@ -115,8 +115,10 @@ describe('AccessService', () => {
     it('should delete a role and emit audit log', async () => {
       const beforeRole = { id: '2', name: 'Editor', permissions: [] };
       mockRepository.getRoleById.mockResolvedValue(beforeRole);
+      mockRepository.countUsersWithRole.mockResolvedValue(0);
       mockRepository.deleteRole.mockResolvedValue({ id: '2' });
       const result = await accessService.deleteRole('2');
+      expect(mockRepository.countUsersWithRole).toHaveBeenCalledWith('2');
       expect(mockRepository.deleteRole).toHaveBeenCalledWith('2');
       expect(result).toEqual({ id: '2' });
       expect(eventBus.emit).toHaveBeenCalledWith(
@@ -127,6 +129,61 @@ describe('AccessService', () => {
           resourceId: '2',
         }),
       );
+    });
+  });
+  describe('DeleteRole guards', () => {
+    it('returns 404 when the role does not exist', async () => {
+      mockRepository.getRoleById.mockResolvedValue(null);
+      await expect(accessService.deleteRole('missing')).rejects.toMatchObject({
+        statusCode: 404,
+        message: ERROR_MESSAGES.ACCESS.ROLE_NOT_FOUND,
+      });
+      expect(mockRepository.deleteRole).not.toHaveBeenCalled();
+    });
+    it('blocks deleting a role flagged as system', async () => {
+      mockRepository.getRoleById.mockResolvedValue({
+        id: 's1',
+        name: 'Reviewer',
+        isSystem: true,
+        permissions: [],
+      });
+      await expect(accessService.deleteRole('s1')).rejects.toMatchObject({
+        statusCode: 400,
+        message: ERROR_MESSAGES.ACCESS.CANNOT_DELETE_SYSTEM_ROLE,
+      });
+      expect(mockRepository.deleteRole).not.toHaveBeenCalled();
+    });
+    it.each(['admin', 'Admin', 'super_admin'])(
+      'blocks deleting the %s role even when it is not flagged as system',
+      async (name) => {
+        mockRepository.getRoleById.mockResolvedValue({
+          id: 'a1',
+          name,
+          isSystem: false,
+          permissions: [],
+        });
+        await expect(accessService.deleteRole('a1')).rejects.toMatchObject({
+          statusCode: 400,
+          message: ERROR_MESSAGES.ACCESS.CANNOT_DELETE_SYSTEM_ROLE,
+        });
+        expect(mockRepository.deleteRole).not.toHaveBeenCalled();
+      },
+    );
+    it('blocks deleting a role that users still have', async () => {
+      mockRepository.getRoleById.mockResolvedValue({
+        id: 'r1',
+        name: 'Reviewer',
+        isSystem: false,
+        permissions: [],
+      });
+      mockRepository.countUsersWithRole.mockResolvedValue(3);
+      await expect(accessService.deleteRole('r1')).rejects.toMatchObject({
+        statusCode: 409,
+        message: ERROR_MESSAGES.ACCESS.ROLE_IN_USE,
+        details: { assignedUsers: 3 },
+      });
+      expect(mockRepository.deleteRole).not.toHaveBeenCalled();
+      expect(eventBus.emit).not.toHaveBeenCalled();
     });
   });
   describe('Users and Invites', () => {
